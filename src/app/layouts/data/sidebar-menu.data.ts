@@ -80,7 +80,7 @@ const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     icon: 'pi pi-desktop',
     items: [
       page('Dashboard', 'pi pi-home'),
-      page('Productionsss', 'pi pi-chart-bar'),
+      page('Production', 'pi pi-chart-bar'),
       page('View SOP', 'pi pi-book'),
       page('CAPA Tracker', 'pi pi-check-square'),
       group('Analytics', [
