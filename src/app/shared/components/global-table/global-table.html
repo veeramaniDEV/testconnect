@@ -1,0 +1,215 @@
+<div
+    class="overflow-hidden rounded-[18px] border border-[#e9e3f2] bg-white p-4 shadow-[0_8px_30px_rgba(47,20,90,0.04)]">
+    <!-- Table Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-2">
+        <div class="relative w-full max-w-[250px]">
+            <i class="pi pi-search absolute top-1/2 left-4 -translate-y-1/2 text-[#9ca3af]"></i>
+            <input pInputText type="search" [ngModel]="search()" (ngModelChange)="onSearchChange($event)"
+                [placeholder]="searchPlaceholder"
+                class="w-full rounded-lg border border-[#e5e7eb] bg-[#faf9ff] py-2.5 pr-4 pl-11 text-[13px] text-[#0a102b] focus:border-[#a855f7]" />
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- Grid filters from API -->
+            @for (filter of visibleFilters(); track filter.field) {
+            <div class="flex flex-col gap-1">
+
+                @if (filter.inputType.toLowerCase() !== 'checkbox') {
+                <label class="text-[11px] font-semibold text-[#596475]">
+                    {{ filter.label }}
+                    @if (filter.isRequired) { <span class="text-red-500">*</span> }
+                </label>
+                }
+
+                @switch (filter.inputType.toLowerCase()) {
+
+                @case ('dropdown') {
+                <p-select [options]="dropdownOptions()[filter.dropdownFunction ?? '']" optionLabel="label"
+                    optionValue="value" [ngModel]="filterValues()[filter.field]"
+                    (ngModelChange)="onFilterChange(filter, $event)" [showClear]="!filter.isRequired"
+                    [placeholder]="filter.isRequired ? 'Select' : 'All'" appendTo="body" size="small"
+                    class="w-[150px] !text-[12px]" />
+                }
+
+                @case ('date') {
+                <p-datepicker [ngModel]="filterValues()[filter.field]" (ngModelChange)="onFilterChange(filter, $event)"
+                    [view]="datePickerView(filter)" [dateFormat]="datePickerFormat(filter)"
+                    [showClear]="!filter.isRequired" appendTo="body" size="small" class="w-[100px] !text-[12px]" />
+                }
+
+                @case ('number') {
+                <input type="number" [ngModel]="filterValues()[filter.field]"
+                    (ngModelChange)="onFilterChange(filter, $event)" [placeholder]="filter.label"
+                    class="w-[130px] rounded-lg border border-[#e5e7eb] bg-[#faf9ff] px-3 py-2 text-[13px] text-[#0a102b] focus:border-[#a855f7]" />
+                }
+
+                @case ('checkbox') {
+                <label class="flex h-[38px] cursor-pointer items-center gap-2 text-[13px] text-[#334155]">
+                    <input type="checkbox" [ngModel]="filterValues()[filter.field]"
+                        (ngModelChange)="onFilterChange(filter, $event)" class="h-4 w-4 accent-[#7c1ac5]" />
+                    {{ filter.label }}
+                </label>
+                }
+
+                @default {
+                <input type="text" [ngModel]="filterValues()[filter.field]"
+                    (ngModelChange)="onFilterChange(filter, $event)" [placeholder]="filter.label"
+                    class="w-[150px] rounded-lg border border-[#e5e7eb] bg-[#faf9ff] px-3 py-2 text-[13px] text-[#0a102b] focus:border-[#a855f7]" />
+                }
+                }
+            </div>
+            }
+            <ng-content select="[gridToolbar]" />
+        </div>
+    </div>
+
+    <!-- API Table -->
+    <p-table [value]="rows()" [scrollable]="true" showGridlines [tableStyle]="{ 'min-width': '1200px' }" size="small">
+
+        <ng-template pTemplate="header">
+            <tr class="bg-[#faf7ff]">
+                @if (actions().length) {
+                <th>
+                    Actions
+                </th>
+                }
+
+                @for (column of columns(); track column.field) {
+                <th [style.width]="column.width"
+                    [attr.aria-sort]="isSorted(column) ? (sortDirection() === 'asc' ? 'ascending' : 'descending') : null"
+                    (click)="onSort(column)" [class.cursor-pointer]="column.sortable"
+                   >
+
+                    <div class="flex items-center gap-2">
+                        <span>{{ column.header }}</span>
+
+                        @if (column.sortable) {
+                        <i [class]="isSorted(column)
+      ? (sortDirection() === 'asc'
+          ? 'pi pi-sort-amount-up-alt'
+          : 'pi pi-sort-amount-down')
+      : 'pi pi-sort-alt'" class="text-[11px] text-[#9b86be]">
+                        </i>
+                        }
+                    </div>
+                </th>
+                }
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+            <tr class="transition-colors hover:!bg-[#fcfaff]" (click)="rowClick.emit(row)">
+
+                @if (actions().length) {
+                <td>
+                    <div class="flex items-center gap-1">
+                        @for (action of visibleActions(row); track $index) {
+                        <button type="button" (click)="onAction(action, row, $event)" [attr.aria-label]="action.label"
+                            [title]="action.label" [ngClass]="action.variant === 'danger'
+            ? ['!bg-[#fff1f2]', '!text-[#e11d48]', 'hover:!bg-[#ffe4e6]']
+            : []" class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-[#f3e8ff] text-[#7c3aed] transition-colors hover:bg-[#e9d5ff]">
+                            @if (action.icon) {
+                            <i [class]="action.icon" class="!text-[13px]" aria-hidden="true"></i>
+                            } @else {
+                            <span class="text-[12px]">{{ action.label }}</span>
+                            }
+                        </button>
+                        }
+                    </div>
+                </td>
+                }
+
+                @for (column of columns(); track column.field) {
+                <td>
+                    @if (column.type === 'boolean' || column.type === 'badge') {
+                    @if (!isEmpty(getValue(row, column.field))) {
+                    <p-tag [value]="column.field === 'active'
+                                ? (getValue(row, column.field) ? 'Active' : 'Inactive')
+                                : displayValue(row, column)" [severity]="getBadgeSeverity(row, column)" />
+                    } @else {
+                    <span>-</span>
+                    }
+                    } @else {
+                    <span>{{ displayValue(row, column) }}</span>
+                    }
+                </td>
+                }
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td [attr.colspan]="columns().length + (actions().length ? 1 : 0)">
+                    @if (loading()) {
+                    <div class="flex flex-col items-center justify-center gap-3 py-14 text-[#7a83a0]">
+                        <i class="pi pi-spin pi-spinner !text-[25px]"></i>
+                        <span class="text-[13px]">Loading records...</span>
+                    </div>
+                    } @else if (error()) {
+                    <div class="flex flex-col items-center justify-center gap-3 py-14 text-red-600">
+                        <i class="pi pi-exclamation-triangle !text-[24px]"></i>
+                        <span class="text-[13px]">{{ error() }}</span>
+                        <button type="button" (click)="reload()"
+                            class="cursor-pointer rounded-lg bg-[#f3e8ff] px-4 py-2 text-[12px] font-semibold text-purple-700">
+                            Retry
+                        </button>
+                    </div>
+                    } @else {
+                    <div class="flex flex-col items-center justify-center gap-3 py-14 text-[#7a83a0]">
+                        <i class="pi pi-users !text-[30px]"></i>
+                        <span class="text-[14px]">No records found.</span>
+                    </div>
+                    }
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <!-- Pagination -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#eee8f5] pt-4">
+        <span class="text-[12px] text-[#7a83a0]">
+            Showing {{ from() }} to {{ to() }} of {{ totalCount() | number }} records
+        </span>
+
+        <div class="flex flex-wrap items-center gap-1">
+            <button type="button" (click)="goTo(1)" [disabled]="page() <= 1 || loading()"
+                class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-[12px] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+                <i class="pi pi-angle-double-left"></i>
+            </button>
+
+            <button type="button" (click)="goTo(page() - 1)" [disabled]="page() <= 1 || loading()"
+                class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-[12px] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+                <i class="pi pi-angle-left"></i>
+            </button>
+
+            @for (p of pages(); track p) {
+            <button type="button" (click)="goTo(p)" [disabled]="loading()" [class.bg-[#7c1ac5]]="p === page()"
+                [class.text-white]="p === page()"
+                class="grid h-8 min-w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] px-2 text-[12px] font-semibold text-purple-700 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ p }}
+            </button>
+            }
+
+            <button type="button" (click)="goTo(page() + 1)" [disabled]="page() >= totalPages() || loading()"
+                class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-[12px] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+                <i class="pi pi-angle-right"></i>
+            </button>
+
+            <button type="button" (click)="goTo(totalPages())" [disabled]="page() >= totalPages() || loading()"
+                class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-[12px] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+                <i class="pi pi-angle-double-right"></i>
+            </button>
+        </div>
+
+        <!-- Rows Per Page -->
+        <div class="flex items-center gap-3">
+            <label for="grid-page-size" class="text-sm whitespace-nowrap text-[#7a83a0]">
+                Rows per page
+            </label>
+
+            <p-select inputId="grid-page-size" [options]="pageSizeOptions" [ngModel]="pageSize"
+                (ngModelChange)="onPageSizeChange($event)" appendTo="body" size="small" [showClear]="false"
+                panelStyleClass="connect-page-size-panel" class="w-[85px] !rounded-xl !border-[#e9e3f2] !text-[12px]">
+            </p-select>
+        </div>
+    </div>
+</div>

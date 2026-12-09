@@ -1,0 +1,21 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+<p-confirmDialog [baseZIndex]="10000" styleClass="connect-confirm-dialog" />
+
+<div class="space-y-2">
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-[22px] font-medium text-[#7c1ac5]">
+            Users List
+        </h1>
+        <p-button label="Add User" icon="pi pi-plus" (onClick)="addUser()" />
+    </div>
+
+    <!-- Global API Table -->
+    <app-global-table [endpoint]="endpoint" [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]"
+        searchPlaceholder="Search users..." exportFileName="CONNECT_Users.xlsx" (actionClick)="onAction($event)">
+
+        <p-button gridToolbar icon="pi pi-file-excel" severity="success" ariaLabel="Export Excel"
+            class="connect-excel-button" (onClick)="exportExcel()" />
+
+    </app-global-table>
+</div>

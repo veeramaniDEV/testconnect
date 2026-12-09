@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+:host ::ng-deep .p-datatable-table th,
+:host ::ng-deep .p-datatable-table td {
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .p-datatable-tbody>tr>td {
+  padding: 4px 10px !important;
+}
+
+.p-tag {
+  font-weight: normal;
+}
+

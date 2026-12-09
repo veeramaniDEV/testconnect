@@ -1,0 +1,35 @@
+// :host ::ng-deep .connect-otp {
+//   display: flex;
+//   justify-content: center;
+//   gap: 10px;
+// }
+
+// :host ::ng-deep .connect-otp input {
+//   width: 50px;
+//   height: 56px;
+//   border: 1px solid #cbd6e7;
+//   border-radius: 12px;
+//   background: white;
+//   color: #14213e;
+//   font-size: 20px;
+//   font-weight: 600;
+//   text-align: center;
+//   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+// }
+
+// :host ::ng-deep .connect-otp input:focus {
+//   border-color: #8951ed;
+//   outline: none;
+//   box-shadow: 0 0 0 2px #e9d5ff;
+// }
+
+// @media (max-width: 420px) {
+//   :host ::ng-deep .connect-otp {
+//     gap: 6px;
+//   }
+
+//   :host ::ng-deep .connect-otp input {
+//     width: 42px;
+//     height: 50px;
+//   }
+// }

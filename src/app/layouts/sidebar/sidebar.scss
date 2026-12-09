@@ -1,0 +1,21 @@
+:host {
+    display: block;
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+nav::-webkit-scrollbar-thumb {
+    background: #e2d7ef;
+    border-radius: 10px;
+}
+
+nav::-webkit-scrollbar-track {
+    background: transparent;
+}

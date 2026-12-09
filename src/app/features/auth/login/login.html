@@ -1,0 +1,160 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+
+<main class="grid min-h-dvh grid-cols-1 bg-white lg:grid-cols-[48%_52%]">
+  <section
+    class="relative hidden min-h-dvh overflow-hidden bg-[linear-gradient(150deg,#91c5fa_0%,#7b9cef_20%,#7856d5_47%,#8b28bc_73%,#df2aa2_100%)] text-white lg:flex">
+    <div class="pointer-events-none absolute -top-32 -left-24 h-[320px] w-[320px] rounded-full bg-white/10 blur-3xl">
+    </div>
+    <div
+      class="pointer-events-none absolute left-0 top-0 h-[260px] w-[420px] bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.22),transparent_70%)]">
+    </div>
+
+    <div class="relative z-10 flex min-h-dvh w-full flex-col px-[10.5%] py-[9%]">
+      <div class="relative z-10">
+        <img src="/images/connect-logo.png" alt="CONNECT" class="h-auto w-60 object-contain xl:w-72" />
+      </div>
+
+      <div class="relative z-10 my-auto max-w-[600px] py-12">
+        <span class="text-xs tracking-[0.25em] text-fuchsia-100">
+          WORKFLOW. PEOPLE. PROGRESS...
+        </span>
+        <h1 class="mt-6 text-4xl leading-[1.12] tracking-tight xl:text-6xl">
+          One Platform.
+          <br />
+          Many Possibilities.
+        </h1>
+        <p class="mt-7 max-w-md text-base leading-8 text-violet-50 xl:text-lg">
+          Streamline your workflows, empower your teams,
+          and bring every process together.
+        </p>
+      </div>
+
+      <p class="relative z-10 text-[14px] text-white">
+        Your workspace, beautifully connected.
+      </p>
+    </div>
+
+    <div class="pointer-events-none absolute inset-x-[-70px] bottom-0 h-[40%] overflow-hidden opacity-75"
+      aria-hidden="true">
+      <span
+        class="absolute -bottom-[110px] -left-[10%] h-[220px] w-[115%] -rotate-[11deg] rounded-[50%] border-2 border-[#f684f7] shadow-[0_-25px_0_-23px_#d279ff,0_-48px_0_-46px_#d279ff,0_-72px_0_-70px_#d279ff]"></span>
+      <span
+        class="absolute -bottom-[75px] -left-[10%] h-[220px] w-[115%] rotate-[10deg] rounded-[50%] border-2 border-[#b789ff] shadow-[0_-25px_0_-23px_#d279ff,0_-48px_0_-46px_#d279ff,0_-72px_0_-70px_#d279ff]"></span>
+      <span
+        class="absolute -bottom-[35px] -left-[10%] h-[220px] w-[115%] -rotate-[16deg] rounded-[50%] border-2 border-[#ff64ba] shadow-[0_-25px_0_-23px_#d279ff,0_-48px_0_-46px_#d279ff,0_-72px_0_-70px_#d279ff]"></span>
+      <span
+        class="absolute bottom-[10px] -left-[10%] h-[220px] w-[115%] rotate-[13deg] rounded-[50%] border-2 border-[#955cff] shadow-[0_-25px_0_-23px_#d279ff,0_-48px_0_-46px_#d279ff,0_-72px_0_-70px_#d279ff]"></span>
+    </div>
+  </section>
+
+  <section class="relative flex min-h-dvh items-center justify-center overflow-hidden bg-white px-6 py-12 sm:px-10">
+    <div class="relative z-10 w-full max-w-[450px]">
+      <div class="mb-10 lg:hidden">
+        <img src="/images/connect-logo.png" alt="CONNECT" class="h-auto w-[220px]" />
+      </div>
+
+      <span class="text-xs font-semibold tracking-[0.2em] text-purple-700">
+        WELCOME TO CONNECT
+      </span>
+      <h2 class="mt-3 text-4xl tracking-tight text-slate-950 sm:text-5xl">
+        Welcome Back
+      </h2>
+      <p class="mt-2 mb-8 text-base text-slate-500">
+        Sign in to continue to your workspace.
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate class="space-y-6">
+        <div>
+          <label for="email" class="mb-2 block text-[14px] font-medium text-[#162342]">
+            Email / Username
+          </label>
+          <div
+            class="flex h-[48px] items-center gap-4 rounded-[13px] border border-[#cbd6e7] px-5 shadow-[0_2px_4px_rgba(15,23,42,0.08)] transition-colors duration-200 focus-within:border-[#8951ed] focus-within:ring-2 focus-within:ring-purple-200">
+            <i class="pi pi-envelope text-[18px] text-[#8fa5c6]" aria-hidden="true"></i>
+            <input pInputText id="email" type="text" formControlName="email" placeholder="Enter your email or username"
+              autocomplete="username" [attr.aria-invalid]="email.touched && email.invalid"
+              [attr.aria-describedby]="email.touched && email.invalid ? 'email-error' : null"
+              class="auth-input h-full min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#14213e] outline-none placeholder:text-[#94a3b8]" />
+          </div>
+          @if (email.touched && email.invalid) {
+          <small id="email-error" class="mt-2 block text-xs text-pink-600">
+            Email or username is required.
+          </small>
+          }
+        </div>
+
+        <div>
+          <label for="password" class="mb-2 block text-[14px] font-medium text-[#162342]">
+            Password
+          </label>
+          <div
+            class="flex h-[48px] items-center gap-4 rounded-[13px] border border-[#cbd6e7] px-5 shadow-[0_2px_4px_rgba(15,23,42,0.08)] transition-colors duration-200 focus-within:border-[#8951ed] focus-within:ring-2 focus-within:ring-purple-200">
+            <i class="pi pi-lock text-[18px] text-[#8fa5c6]" aria-hidden="true"></i>
+            <input pInputText id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+              placeholder="Enter your password" autocomplete="current-password"
+              [attr.aria-invalid]="password.touched && password.invalid"
+              [attr.aria-describedby]="password.touched && password.invalid ? 'password-error' : null"
+              class="auth-input h-full min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#14213e] outline-none placeholder:text-[#94a3b8]" />
+            <button type="button" (click)="togglePassword()"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="showPassword()"
+              class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[#8fa5c6] transition-colors hover:text-purple-700">
+              <i [class]="showPassword() ? 'pi pi-eye-slash' : 'pi pi-eye'" aria-hidden="true"></i>
+            </button>
+          </div>
+          @if (password.touched && password.invalid) {
+          <small id="password-error" class="mt-2 block text-xs text-pink-600">
+            Password is required.
+          </small>
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <p-checkbox formControlName="rememberMe" [binary]="true" inputId="rememberMe" />
+            <label for="rememberMe" class="cursor-pointer text-sm text-slate-700">
+              Remember me
+            </label>
+          </div>
+          <a routerLink="/forgot-password"
+            class="text-sm !text-purple-700 no-underline hover:!text-pink-600 hover:underline">
+            Forgot password?
+          </a>
+        </div>
+
+        <button type="submit" [disabled]="isSubmitting()"
+          class="flex h-[48px] w-full cursor-pointer items-center justify-center gap-4 rounded-[13px] border-0 bg-[linear-gradient(100deg,#7022e8_0%,#a524c5_48%,#ed1998_100%)] text-[16px] font-semibold text-white shadow-[0_12px_25px_rgba(173,54,199,0.17)] transition-[filter,box-shadow] duration-200 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70">
+          <span>Sign In</span>
+          <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </button>
+
+        <!-- MFA Verification -->
+        @if (mfaRequired()) {
+        <div class="rounded-xl border border-purple-200 bg-purple-50 p-4">
+          <div class="flex items-start gap-3">
+            <i class="pi pi-shield text-lg text-[#7c1ac5]"></i>
+            <div>
+              <p class="text-sm font-semibold text-[#7c1ac5]">
+                Additional Verification Required
+              </p>
+              <p class="mt-1 text-xs text-slate-600">
+                Your account requires MFA verification.
+                @if (maskedEmail()) {
+                Verification email: {{ maskedEmail() }}
+                }
+              </p>
+            </div>
+          </div>
+        </div>
+        }
+      </form>
+
+      <p class="mt-10 text-center text-[14px] text-[#7186a8]">
+        Don't have an account?
+        <a href="#" (click)="$event.preventDefault()" class="ml-1 font-semibold text-[#8000f5] hover:underline">
+          Contact Admin
+        </a>
+      </p>
+    </div>
+  </section>
+</main>

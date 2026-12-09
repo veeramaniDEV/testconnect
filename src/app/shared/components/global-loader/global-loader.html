@@ -1,0 +1,70 @@
+
+@if (loadingService.isLoading()) {
+  <div
+    class="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/70 backdrop-blur-[4px]"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading your workspace">
+
+    <div class="flex flex-col items-center gap-4">
+
+      <svg
+        class="connect-infinity-loader"
+        viewBox="0 0 405 225"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+
+        <defs>
+          <mask
+            id="connect-logo-mask"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="405"
+            height="225"
+            style="mask-type: alpha">
+            <image
+              href="/images/Connect_logo3.png"
+              x="0"
+              y="0"
+              width="405"
+              height="225"
+              preserveAspectRatio="xMidYMid meet" />
+          </mask>
+
+          <filter id="connect-light-blur" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="13" />
+          </filter>
+        </defs>
+
+        <image
+          href="/images/Connect_logo3.png"
+          x="0"
+          y="0"
+          width="405"
+          height="225"
+          preserveAspectRatio="xMidYMid meet" />
+
+        <g mask="url(#connect-logo-mask)">
+          <circle
+            r="42"
+            fill="#ffffff"
+            opacity="0.9"
+            filter="url(#connect-light-blur)">
+
+            <animateMotion
+              dur="2.2s"
+              repeatCount="indefinite"
+              path="M202 112 C155 35 65 35 65 112 C65 190 155 190 202 112 C249 35 340 35 340 112 C340 190 249 190 202 112" />
+          </circle>
+        </g>
+
+      </svg>
+
+      <p class="text-sm font-semibold tracking-[0.12em] text-white">
+        Loading your workspace...
+      </p>
+
+    </div>
+  </div>
+}

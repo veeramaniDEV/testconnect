@@ -1,0 +1,415 @@
+<section class="w-full min-w-0 space-y-4">
+
+  <!-- PAGE HEADER -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0">
+      <h2 class="text-[18px] font-semibold text-[#344054]">
+        Soft Skills Dashboard
+      </h2>
+      <p class="mt-1 text-[12px] text-connect-muted">
+        Training progress and certificate overview
+      </p>
+    </div>
+
+    <p-button label="Refresh" icon="pi pi-refresh" severity="secondary" [outlined]="true" [disabled]="!canRefresh()"
+      (onClick)="refresh()" />
+  </div>
+
+  <!-- ADMIN / LMS ADMIN EMPLOYEE SELECTION -->
+
+  @if (canSelectEmployee()) {
+  <div class="rounded-2xl border border-[#e9e3f2] bg-white p-4 shadow-sm sm:p-5">
+    <div class="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+      <label for="dashboardEmployee" class="text-[13px] font-medium text-[#344054] sm:col-span-4">
+        Select Employee <span class="text-red-500">*</span>
+      </label>
+
+      <div class="min-w-0 sm:col-span-8">
+        <p-select inputId="dashboardEmployee" [options]="users()" optionLabel="fullName" optionValue="userId"
+          [ngModel]="selectedUserId()" (ngModelChange)="onUserChange($event)" [filter]="true" filterBy="fullName"
+          [showClear]="true" [loading]="usersLoading()" [fluid]="true" [disabled]="usersLoading()" appendTo="body"
+          placeholder="Search and select employee" />
+      </div>
+    </div>
+
+    @if (userErrorMessage()) {
+    <div class="mt-3 flex items-center gap-2 text-[12px] text-red-600">
+      <i class="pi pi-exclamation-circle"></i>
+      <span>{{ userErrorMessage() }}</span>
+      <button type="button" class="ml-auto cursor-pointer font-semibold underline" (click)="loadUsers()">
+        Retry
+      </button>
+    </div>
+    }
+  </div>
+  }
+
+  <!-- DASHBOARD LOADING -->
+  @if (loading()) {
+  <div
+    class="flex min-h-[300px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#e9e3f2] bg-white p-8 shadow-sm"
+    role="status" aria-live="polite">
+
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#f5edff]">
+      <i class="pi pi-spin pi-spinner text-[25px] text-connect-violet" aria-hidden="true"></i>
+    </div>
+
+    <div class="text-center">
+      <h3 class="text-[15px] font-semibold text-[#344054]">
+        Loading Dashboard
+      </h3>
+      <p class="mt-1 text-[12px] text-connect-muted">
+        Retrieving employee training details.
+      </p>
+    </div>
+  </div>
+  }
+
+  <!-- ERROR STATE -->
+  @else if (errorMessage()) {
+  <div
+    class="flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-red-200 bg-white p-8 text-center shadow-sm"
+    role="alert">
+
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
+      <i class="pi pi-exclamation-circle text-[25px] text-red-500"></i>
+    </div>
+
+    <div class="space-y-2">
+      <h3 class="text-[15px] font-semibold text-[#344054]">
+        Unable to Load Dashboard
+      </h3>
+      <p class="text-[13px] text-[#667085]">
+        {{ errorMessage() }}
+      </p>
+    </div>
+
+    <button type="button" (click)="refresh()" [disabled]="!canRefresh()"
+      class="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-connect-violet px-5 text-[13px] font-semibold text-white hover:bg-connect-primary disabled:opacity-50">
+      <i class="pi pi-refresh text-[12px]"></i>
+      Try Again
+    </button>
+  </div>
+  }
+
+  <!-- ADMIN / LMS ADMIN EMPTY SELECTION -->
+  @else if (canSelectEmployee() && selectedUserId() === null) {
+  <div
+    class="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-[#e9e3f2] bg-white p-8 text-center shadow-sm">
+    <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#f5edff]">
+      <i class="pi pi-users text-[25px] text-connect-violet"></i>
+    </div>
+
+    <h3 class="mt-4 text-[15px] font-semibold text-[#344054]">
+      Select an Employee
+    </h3>
+    <p class="mt-2 max-w-md text-[13px] leading-6 text-[#667085]">
+      Choose an employee from the dropdown to view their training
+      progress, completed videos, and certificate status.
+    </p>
+  </div>
+  }
+
+  <!-- DASHBOARD DATA -->
+  @else if (dashboard(); as data) {
+
+  <!-- EMPLOYEE HEADER -->
+  <div class="rounded-2xl border border-[#e9e3f2] bg-white p-4 shadow-sm sm:p-5">
+    <div class="flex items-center gap-3">
+      <div
+        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7431be] to-[#bb54d9] text-white">
+        <i class="pi pi-user text-[20px]"></i>
+      </div>
+
+      <div class="min-w-0">
+        <h3 class="truncate text-[15px] font-semibold text-[#344054]">
+          {{ data.employeeName || 'Employee' }}
+        </h3>
+        <p class="mt-1 text-[12px] text-connect-muted">
+          Soft Skills Training Overview
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+    <!-- REQUIRED VIDEOS -->
+    <div class="rounded-2xl border border-[#e9e3f2] bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[13px] font-medium text-[#667085]">
+          Required Videos
+        </p>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f5edff]">
+          <i class="pi pi-video text-[19px] text-connect-violet"></i>
+        </div>
+      </div>
+      <h3 class="mt-3 text-[26px] font-bold text-[#344054]">
+        {{ requiredVideos() }}
+      </h3>
+    </div>
+
+    <!-- COMPLETED VIDEOS -->
+    <div class="rounded-2xl border border-[#e9e3f2] bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[13px] font-medium text-[#667085]">
+          Completed Videos
+        </p>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-50">
+          <i class="pi pi-check-circle text-[19px] text-green-600"></i>
+        </div>
+      </div>
+      <h3 class="mt-3 text-[26px] font-bold text-[#344054]">
+        {{ completedVideos() }}
+      </h3>
+    </div>
+
+    <!-- PENDING VIDEOS -->
+    <div class="rounded-2xl border border-[#e9e3f2] bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[13px] font-medium text-[#667085]">
+          Pending Videos
+        </p>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50">
+          <i class="pi pi-clock text-[19px] text-amber-600"></i>
+        </div>
+      </div>
+      <h3 class="mt-3 text-[26px] font-bold text-[#344054]">
+        {{ pendingVideos() }}
+      </h3>
+    </div>
+
+    <!-- CERTIFICATES EARNED -->
+    <div class="rounded-2xl border border-[#e9e3f2] bg-white p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-[13px] font-medium text-[#667085]">
+          Certificates Earned
+        </p>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50">
+          <i class="pi pi-verified text-[19px] text-blue-600"></i>
+        </div>
+      </div>
+      <h3 class="mt-3 text-[26px] font-bold text-[#344054]">
+        {{ certificatesEarned() }}
+      </h3>
+    </div>
+  </div>
+
+  <!-- PROGRESS AND CERTIFICATE -->
+  <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+
+    <!-- TRAINING PROGRESS -->
+    <div class="rounded-2xl border border-[#e9e3f2] bg-white p-5 shadow-sm">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-[14px] font-semibold text-[#344054]">
+            Overall Training Progress
+          </h3>
+          <p class="mt-1 text-[12px] text-connect-muted">
+            Required video completion
+          </p>
+        </div>
+
+        <span class="text-[17px] font-bold text-connect-violet">
+          {{ completionPercentage() | number:'1.0-2' }}%
+        </span>
+      </div>
+
+      <p-progressbar [value]="completionPercentage()" [showValue]="false" />
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <p class="text-[12px] text-[#667085]">
+          {{ completedVideos() }} of {{ requiredVideos() }} videos completed
+        </p>
+
+        <span class="rounded-full bg-[#f5edff] px-3 py-1 text-[11px] font-semibold text-connect-violet">
+          {{ pendingVideos() }} Pending
+        </span>
+      </div>
+    </div>
+
+    <!-- CERTIFICATE STATUS -->
+    <div class="rounded-2xl border border-[#e9e3f2] bg-white p-5 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 class="text-[14px] font-semibold text-[#344054]">
+            Certificate Status
+          </h3>
+          <p class="mt-1 text-[12px] text-connect-muted">
+            States Pronunciation Training
+          </p>
+        </div>
+
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f5edff]">
+          <i class="pi pi-verified text-[19px] text-connect-violet"></i>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        @if (certificateEligible()) {
+        <p-tag value="Certificate Available" severity="success" />
+
+        @if (data.completionDate) {
+        <p class="mt-3 text-[12px] text-[#667085]">
+          Completed On:
+          <span class="font-medium text-[#344054]">
+            {{ data.completionDate | date:'dd MMM yyyy' }}
+          </span>
+        </p>
+        }
+        } @else {
+        <p-tag value="Certificate Pending" severity="warn" />
+        <p class="mt-3 text-[12px] leading-5 text-[#667085]">
+          Complete all required training videos to become eligible
+          for the certificate.
+        </p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO DETAILS TABLE -->
+  <div class="overflow-hidden rounded-2xl border border-[#e9e3f2] bg-white shadow-sm">
+
+    <!-- TABLE HEADER -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#edf0f5] px-4 py-4 sm:px-5">
+      <div>
+        <h3 class="text-[14px] font-semibold text-[#344054]">
+          Training Video Details
+        </h3>
+        <p class="mt-1 text-[12px] text-connect-muted">
+          Individual training completion records
+        </p>
+      </div>
+
+      <span
+        class="rounded-lg border border-[#e9e3f2] bg-[#faf7ff] px-3 py-1.5 text-[12px] font-medium text-connect-violet">
+        {{ totalRecords() }} Videos
+      </span>
+    </div>
+
+    <!-- COMPACT TABLE -->
+    <div class="min-w-0 overflow-x-auto px-4 pt-4 pb-3 sm:px-5">
+      <p-table [value]="pagedVideos()" [scrollable]="true" [showGridlines]="true"
+        [tableStyle]="{ 'min-width': '700px' }" size="small">
+
+        <ng-template #header>
+          <tr>
+            <th style="width: 75px">S.No.</th>
+            <th>Video Title</th>
+            <th style="width: 150px">Status</th>
+            <th style="width: 200px">Completed On</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-video let-rowIndex="rowIndex">
+          <tr>
+            <td>
+              {{ (page() - 1) * pageSize() + rowIndex + 1 }}
+            </td>
+
+            <td>
+              <span class="text-[13px] font-medium text-[#344054]">
+                {{ video.videoTitle }}
+              </span>
+            </td>
+
+            <td>
+              <p-tag [value]="video.isCompleted ? 'Completed' : 'Pending'"
+                [severity]="getStatusSeverity(video.isCompleted)" />
+            </td>
+
+            <td>
+              <span class="text-[12px] text-[#667085]">
+                {{ video.completedOn
+                ? (video.completedOn | date:'dd MMM yyyy, hh:mm a')
+                : '-' }}
+              </span>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="4" class="py-8 text-center text-[13px] text-[#667085]">
+              No training videos found.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <!-- CUSTOM CONNECT PAGINATION -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#eee8f5] px-4 py-3 sm:px-5">
+
+      <!-- RECORD COUNT -->
+      <span class="text-[12px] text-[#7a83a0]">
+        Showing {{ from() }} to {{ to() }} of {{ totalRecords() }} records
+      </span>
+
+      <!-- PAGE NAVIGATION -->
+      <div class="flex flex-wrap items-center gap-1">
+
+        <!-- FIRST PAGE -->
+        <button type="button" (click)="goTo(1)" [disabled]="page() <= 1" aria-label="First page"
+          class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+          <i class="pi pi-angle-double-left"></i>
+        </button>
+
+        <!-- PREVIOUS PAGE -->
+        <button type="button" (click)="goTo(page() - 1)" [disabled]="page() <= 1" aria-label="Previous page"
+          class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+          <i class="pi pi-angle-left"></i>
+        </button>
+
+        <!-- PAGE NUMBERS -->
+        @for (p of pages(); track p) {
+        <button type="button" (click)="goTo(p)" [attr.aria-label]="'Page ' + p"
+          [attr.aria-current]="p === page() ? 'page' : null" [class.!bg-[#7c1ac5]]="p === page()"
+          [class.!text-white]="p === page()"
+          class="grid h-8 min-w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] px-2 text-[12px] font-semibold text-purple-700">
+          {{ p }}
+        </button>
+        }
+
+        <!-- NEXT PAGE -->
+        <button type="button" (click)="goTo(page() + 1)" [disabled]="page() >= totalPages()" aria-label="Next page"
+          class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+          <i class="pi pi-angle-right"></i>
+        </button>
+
+        <!-- LAST PAGE -->
+        <button type="button" (click)="goTo(totalPages())" [disabled]="page() >= totalPages()" aria-label="Last page"
+          class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-[#e9e3f2] text-purple-700 disabled:cursor-not-allowed disabled:opacity-40">
+          <i class="pi pi-angle-double-right"></i>
+        </button>
+      </div>
+
+      <!-- ROWS PER PAGE -->
+      <div class="flex shrink-0 items-center gap-3">
+        <label for="dashboardPageSize" class="whitespace-nowrap text-[12px] text-[#7a83a0]">
+          Rows per page
+        </label>
+
+        <p-select inputId="dashboardPageSize" [options]="pageSizeOptions" [ngModel]="pageSize()"
+          (ngModelChange)="onPageSizeChange($event)" appendTo="body" size="small" [showClear]="false"
+          class="!w-[85px] !min-w-[85px] !text-[12px]" />
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- UNAUTHORIZED ROLE -->
+  @else if (!canViewDashboard()) {
+  <div class="rounded-2xl border border-[#e9e3f2] bg-white p-8 text-center shadow-sm">
+    <i class="pi pi-lock text-[26px] text-connect-violet"></i>
+    <h3 class="mt-3 text-[15px] font-semibold text-[#344054]">
+      Access Restricted
+    </h3>
+    <p class="mt-2 text-[13px] text-[#667085]">
+      You do not have permission to view this dashboard.
+    </p>
+  </div>
+  }
+</section>

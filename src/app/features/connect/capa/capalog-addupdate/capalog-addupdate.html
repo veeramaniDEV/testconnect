@@ -1,0 +1,442 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+<div class="space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-[22px] font-medium text-[#7c1ac5]">
+            @if (isViewMode) {
+            View CAPA Log
+            } @else if (isUpdate) {
+            Update CAPA Log
+            } @else {
+            Add CAPA Log
+            }
+        </h1>
+        <p-button severity="secondary" label="Back to CAPA Log" icon="pi pi-arrow-left" (onClick)="backToCapaLog()" />
+    </div>
+
+    <div
+        class="overflow-hidden rounded-[16px] border border-[#e9e3f2] bg-white shadow-[0_8px_30px_rgba(47,20,90,0.05)]">
+        <form [formGroup]="capaForm" (ngSubmit)="save()" novalidate>
+            <!-- ==================== 01 ISSUE CLASSIFICATION ==================== -->
+            <section class="p-5 pb-0">
+                <!-- <div class="flex items-center gap-3 border-b border-[#e5eaf3] bg-[#fcfdff] px-5 py-4">
+                    <span
+                        class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#2875ce] text-[13px] font-bold text-white shadow-sm">
+                        01
+                    </span>
+                    <div>
+                        <h3 class="text-[15px] font-semibold text-[#344054]">
+                            Issue Classification
+                        </h3>
+                        <p class="text-[11px] text-[#8590a3]">
+                            Identify the issue source and operational area.
+                        </p>
+                    </div>
+                </div> -->
+                <h3 class="border-b-2 border-[#7c1ac5] pb-1 text-[14px] font-semibold text-[#7c1ac5]">
+                    Issue Classification
+                    <small class="block text-[11px] font-normal text-[#8590a3]">
+                        Identify the issue source and operational area.
+                    </small>
+                </h3>
+                <div class="grid grid-cols-1 gap-x-7 gap-y-4 xl:grid-cols-2 mt-3">
+
+                    <!-- Issue Type -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="issueType" class="sm:col-span-4">
+                            Issue Type <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="issueType" formControlName="issueType" [options]="issueTypeOptions()"
+                                optionLabel="label" optionValue="value" placeholder="Select issue type"
+                                [showClear]="true" [fluid]="true" appendTo="body" />
+                            @if (getFieldError('issueType')) {
+                            <small class="text-[11px] text-red-500">Issue Type is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Error Category -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="errorCategory" class="sm:col-span-4">
+                            Error Category <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="errorCategory" formControlName="errorCategory"
+                                [options]="errorCategoryOptions()" optionLabel="label" optionValue="value"
+                                placeholder="Select error category" [filter]="true" [showClear]="true" [fluid]="true"
+                                appendTo="body" />
+                            @if (getFieldError('errorCategory')) {
+                            <small class="text-[11px] text-red-500">Error Category is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Error Sub Category -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="errorSubCategory" class="sm:col-span-4">
+                            Error Sub Category <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="errorSubCategory" formControlName="errorSubCategory"
+                                [options]="errorSubCategoryOptions()" optionLabel="label" optionValue="value"
+                                placeholder="Select error sub category" [filter]="true" [showClear]="true"
+                                [fluid]="true" appendTo="body" />
+                            @if (getFieldError('errorSubCategory')) {
+                            <small class="text-[11px] text-red-500">Error Sub Category is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Number of Errors -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="numberOfErrors" class="sm:col-span-4">
+                            Number of Errors <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input pInputText id="numberOfErrors" type="number" min="1" step="1"
+                                formControlName="numberOfErrors" placeholder="Enter number" class="w-full" />
+                            @if (getFieldError('numberOfErrors')) {
+                            <small class="text-[11px] text-red-500">Enter a number greater than zero.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Client -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="capaClient" class="sm:col-span-4">
+                            Client <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="capaClient" formControlName="client" [options]="clientOptions()"
+                                optionLabel="label" optionValue="value" placeholder="Select client" [filter]="true"
+                                [showClear]="true" [fluid]="true" appendTo="body" />
+                            @if (getFieldError('client')) {
+                            <small class="text-[11px] text-red-500">Client is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Process -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="capaProcess" class="sm:col-span-4">
+                            Process <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="capaProcess" formControlName="process" [options]="processOptions()"
+                                optionLabel="label" optionValue="value" placeholder="Select process" [filter]="true"
+                                [showClear]="true" [fluid]="true" appendTo="body" />
+                            @if (getFieldError('process')) {
+                            <small class="text-[11px] text-red-500">Process is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Subprocess -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="capaSubprocess" class="sm:col-span-4">
+                            Subprocess <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="capaSubprocess" formControlName="subprocess"
+                                [options]="subprocessOptions()" optionLabel="label" optionValue="value"
+                                placeholder="Select subprocess" [filter]="true" [showClear]="true" [fluid]="true"
+                                appendTo="body" />
+                            @if (getFieldError('subprocess')) {
+                            <small class="text-[11px] text-red-500">Subprocess is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Activity -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="capaActivity" class="sm:col-span-4">
+                            Activity <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="capaActivity" formControlName="activity" [options]="activityOptions()"
+                                optionLabel="label" optionValue="value" placeholder="Select activity" [filter]="true"
+                                [showClear]="true" [fluid]="true" appendTo="body" />
+                            @if (getFieldError('activity')) {
+                            <small class="text-[11px] text-red-500">Activity is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Reference ID -->
+                    <div class="grid min-w-0 grid-cols-1 items-start gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="referenceId" class="pt-2 sm:col-span-4">
+                            Reference ID
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input pInputText id="referenceId" type="number" min="0" step="1"
+                                formControlName="referenceId" placeholder="Enter Reference ID" class="w-full" />
+                            <small class="mt-1 block text-[11px] text-[#8590a3]">
+                                Optional reference to the source record.
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Issue Date -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="issueDate" class="sm:col-span-4">
+                            Issue Date <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-datepicker inputId="issueDate" formControlName="issueDate" [showIcon]="true"
+                                iconDisplay="input" dateFormat="mm/dd/yy" [showButtonBar]="true" [readonlyInput]="true"
+                                placeholder="Select issue date" [fluid]="true" appendTo="body" />
+                            @if (getFieldError('issueDate')) {
+                            <small class="text-[11px] text-red-500">Issue Date is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Criticality -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label class="sm:col-span-4">
+                            Criticality of the Issue
+                        </label>
+                        <div class="flex min-h-9 flex-wrap items-center gap-3 sm:col-span-8">
+                            <div class="flex items-center gap-2">
+                                <p-checkbox inputId="financialImpact" formControlName="hasFinancialImpact"
+                                    [binary]="true" />
+                                <label for="financialImpact" class="cursor-pointer text-[12px]">
+                                    Has Financial Impact?
+                                </label>
+                            </div>
+
+                            @if (capaForm.controls.hasFinancialImpact.value) {
+                            <span class="rounded-full bg-red-100 px-3 py-1 text-[11px] font-semibold text-red-700">
+                                Critical
+                            </span>
+                            } @else {
+                            <span class="rounded-full bg-green-100 px-3 py-1 text-[11px] font-semibold text-green-700">
+                                Non Critical
+                            </span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Frequency of Issue -->
+                    <div class="grid min-w-0 grid-cols-1 items-start gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="frequencyOfIssue" class="pt-2 sm:col-span-4">
+                            Frequency of Issue
+                            @if (isClosed) {
+                            <span class="text-red-500">*</span>
+                            }
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="frequencyOfIssue" formControlName="frequencyOfIssue"
+                                [options]="frequencyOptions()" optionLabel="label" optionValue="value"
+                                placeholder="Select frequency" [showClear]="true" [fluid]="true" appendTo="body" />
+                            <small class="mt-1 block text-[11px] text-[#8590a3]">
+                                Mandatory when closing the CAPA.
+                            </small>
+                            @if (getFieldError('frequencyOfIssue')) {
+                            <small class="block text-[11px] text-red-500">Frequency is required for closure.</small>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 02 ISSUE DETAILS AND ACTIONS ==================== -->
+            <section class="p-5">
+                <h3 class="border-b-2 border-[#7c1ac5] pb-1 text-[14px] font-semibold text-[#7c1ac5]">
+                    Issue Details and Actions
+                    <small class="block text-[11px] font-normal text-[#8590a3]">
+                        Document the issue, correction and long-term preventive measures.
+                    </small>
+                </h3>
+                <div class="grid grid-cols-1 gap-x-7 gap-y-5 xl:grid-cols-2 mt-3">
+
+                    <!-- Issue Description -->
+                    <div class="space-y-1.5">
+                        <label for="issueDescription" class="block">
+                            Issue Description
+                            @if (isClosed) {
+                            <span class="text-red-500">*</span>
+                            }
+                        </label>
+                        <textarea pTextarea id="issueDescription" formControlName="issueDescription" rows="4"
+                            placeholder="Describe the issue..." class="w-full resize-y"></textarea>
+                        <small class="block text-[11px] text-[#8590a3]">
+                            Mandatory when closing the CAPA.
+                        </small>
+                        @if (getFieldError('issueDescription')) {
+                        <small class="block text-[11px] text-red-500">Issue Description is required.</small>
+                        }
+                    </div>
+
+                    <!-- Root Cause -->
+                    <div class="space-y-1.5">
+                        <label for="rootCause" class="block">
+                            Root Cause
+                            @if (isClosed) {
+                            <span class="text-red-500">*</span>
+                            }
+                        </label>
+                        <textarea pTextarea id="rootCause" formControlName="rootCause" rows="4"
+                            placeholder="Describe the identified root cause of the issue..."
+                            class="w-full resize-y"></textarea>
+                        <small class="block text-[11px] text-[#8590a3]">
+                            Mandatory when closing the CAPA.
+                        </small>
+                        @if (getFieldError('rootCause')) {
+                        <small class="block text-[11px] text-red-500">Root Cause is required.</small>
+                        }
+                    </div>
+
+                    <!-- Corrective Action -->
+                    <div class="space-y-1.5">
+                        <label for="correctiveAction" class="block">
+                            Corrective Action
+                            @if (isClosed) {
+                            <span class="text-red-500">*</span>
+                            }
+                        </label>
+                        <textarea pTextarea id="correctiveAction" formControlName="correctiveAction" rows="4"
+                            placeholder="Describe the immediate corrective action taken..."
+                            class="w-full resize-y"></textarea>
+                        <small class="block text-[11px] text-[#8590a3]">
+                            Mandatory when closing the CAPA.
+                        </small>
+                        @if (getFieldError('correctiveAction')) {
+                        <small class="block text-[11px] text-red-500">Corrective Action is required.</small>
+                        }
+                    </div>
+
+                    <!-- Preventive Action -->
+                    <div class="space-y-1.5">
+                        <label for="preventiveAction" class="block">
+                            Preventive Action
+                            @if (isClosed) {
+                            <span class="text-red-500">*</span>
+                            }
+                        </label>
+                        <textarea pTextarea id="preventiveAction" formControlName="preventiveAction" rows="4"
+                            placeholder="Describe controls implemented to prevent recurrence..."
+                            class="w-full resize-y"></textarea>
+                        <small class="block text-[11px] text-[#8590a3]">
+                            Mandatory when closing the CAPA.
+                        </small>
+                        @if (getFieldError('preventiveAction')) {
+                        <small class="block text-[11px] text-red-500">Preventive Action is required.</small>
+                        }
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="space-y-1.5 xl:col-span-2">
+                        <label for="comments" class="block">Comments</label>
+                        <textarea pTextarea id="comments" formControlName="comments" rows="4"
+                            placeholder="Add validation comments, evidence or additional notes..."
+                            class="w-full resize-y"></textarea>
+                        <small class="block text-[11px] text-[#8590a3]">Optional.</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 03 REPORTING AND CLOSURE ==================== -->
+            <section class="p-5 pt-0">
+                <h3 class="border-b-2 border-[#7c1ac5] pb-1 text-[14px] font-semibold text-[#7c1ac5]">
+                    Reporting and Closure
+                    <small class="block text-[11px] font-normal text-[#8590a3]">
+                        Assign responsibility and maintain the CAPA closure status.
+                    </small>
+                </h3>
+                <div class="grid grid-cols-1 gap-x-7 gap-y-4 xl:grid-cols-2 mt-3">
+
+                    <!-- Reported By -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="reportedBy" class="sm:col-span-4">
+                            Reported By <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input pInputText id="reportedBy" formControlName="reportedBy"
+                                placeholder="Enter Reported By" class="w-full" />
+                            @if (getFieldError('reportedBy')) {
+                            <small class="text-[11px] text-red-500">Reported By is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Processor -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="processor" class="sm:col-span-4">
+                            Processor <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="processor" formControlName="processor" [options]="processorOptions()"
+                                optionLabel="label" optionValue="value" placeholder="Select processor" [filter]="true"
+                                [showClear]="true" [fluid]="true" appendTo="body" />
+                            @if (getFieldError('processor')) {
+                            <small class="text-[11px] text-red-500">Processor is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Issue Corrected Date -->
+                    <div class="grid min-w-0 grid-cols-1 items-start gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="issueCorrectedDate" class="pt-2 sm:col-span-4">
+                            Issue Corrected Date
+                            @if (isClosed) {
+                            <span class="text-red-500">*</span>
+                            }
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-datepicker inputId="issueCorrectedDate" formControlName="issueCorrectedDate"
+                                [showIcon]="true" iconDisplay="input" dateFormat="mm/dd/yy" [showButtonBar]="true"
+                                [readonlyInput]="true" placeholder="Select corrected date" [fluid]="true"
+                                appendTo="body" />
+                            <small class="mt-1 block text-[11px] text-[#8590a3]">
+                                Mandatory when closing the CAPA.
+                            </small>
+                            @if (getFieldError('issueCorrectedDate')) {
+                            <small class="block text-[11px] text-red-500">Corrected Date is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Number of Employees Affected -->
+                    <div class="grid min-w-0 grid-cols-1 items-start gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="employeesAffected" class="pt-2 sm:col-span-4">
+                            Number of Employees Affected
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input pInputText id="employeesAffected" type="number" min="0" step="1"
+                                formControlName="numberOfEmployeesAffected" placeholder="Enter number" class="w-full" />
+                            <small class="mt-1 block text-[11px] text-[#8590a3]">
+                                Enter zero when no employees were affected.
+                            </small>
+                            @if (getFieldError('numberOfEmployeesAffected')) {
+                            <small class="block text-[11px] text-red-500">Enter a valid non-negative number.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="capaStatus" class="sm:col-span-4">
+                            Status <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <p-select inputId="capaStatus" formControlName="status" [options]="statusOptions()"
+                                optionLabel="label" optionValue="value" [fluid]="true" appendTo="body" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Form Actions -->
+            <div class="flex flex-wrap items-center justify-end gap-3 border-t border-[#edf0f5] bg-[#fefcff] p-3 mt-3">
+
+                <p-button label="Cancel" severity="secondary" [disabled]="isSaving" (onClick)="backToCapaLog()" />
+
+                @if (!isViewMode) {
+                <p-button type="submit" [label]="isUpdate ? 'Update CAPA' : 'Create CAPA'"
+                    [icon]="isUpdate ? 'pi pi-save' : 'pi pi-plus'" [loading]="isSaving" [disabled]="isSaving" />
+                }
+            </div>
+
+        </form>
+    </div>
+</div>

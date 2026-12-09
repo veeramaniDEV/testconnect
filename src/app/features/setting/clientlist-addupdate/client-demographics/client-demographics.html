@@ -1,0 +1,150 @@
+<div [formGroup]="demographicsForm" class="grid grid-cols-1 gap-x-7 gap-y-3.5 xl:grid-cols-2">
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="clientName" class="sm:col-span-4">
+            Client Name <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <input pInputText id="clientName" formControlName="clientName" placeholder="Enter client name" />
+            @if (getFieldError('clientName')) {
+            <small class="mt-1 block text-[11px] text-red-500">Client name is required.</small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="address" class="sm:col-span-4">
+            Address <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <input pInputText id="address" formControlName="address" placeholder="Enter address" />
+            @if (getFieldError('address')) {
+            <small class="mt-1 block text-[11px] text-red-500">Address is required.</small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="city" class="sm:col-span-4">
+            City <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <input pInputText id="city" formControlName="city" placeholder="Enter city" />
+            @if (getFieldError('city')) {
+            <small class="mt-1 block text-[11px] text-red-500">City is required.</small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="state" class="sm:col-span-4">
+            State <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <input pInputText id="state" formControlName="state" placeholder="Enter state" />
+            @if (getFieldError('state')) {
+            <small class="mt-1 block text-[11px] text-red-500">State is required.</small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="zip" class="sm:col-span-4">
+            ZIP <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <p-inputmask inputId="zip" formControlName="zip" mask="99999?-9999" placeholder="00000-0000"
+                [autoClear]="false" [unmask]="false" [fluid]="true" />
+            @if (getFieldError('zip')) {
+            <small class="mt-1 block text-[11px] text-red-500">
+                Please enter a valid ZIP code (00000 or 00000-0000).
+            </small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="phone" class="sm:col-span-4">Phone Number</label>
+        <div class="min-w-0 sm:col-span-8">
+            <p-inputmask inputId="phone" formControlName="phone" mask="(999) 999-9999" placeholder="(123) 456-7890"
+                [autoClear]="false" [unmask]="true" [fluid]="true" />
+            @if (getFieldError('phone')) {
+            <small class="mt-1 block text-[11px] text-red-500">
+                Please enter a valid 10-digit phone number.
+            </small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="clientType" class="sm:col-span-4">
+            Type of Client <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <p-select inputId="clientType" formControlName="clientType" [options]="clientTypeOptions()"
+                optionLabel="label" optionValue="value" placeholder="Select type of client" [filter]="true"
+                [showClear]="true" [loading]="isLoading()" appendTo="body" size="small" />
+            @if (getFieldError('clientType')) {
+            <small class="mt-1 block text-[11px] text-red-500">Type of Client is required.</small>
+            }
+        </div>
+    </div>
+
+    <!-- Other Client Type -->
+    @if (isOtherClientType()) {
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="otherClientType" class="sm:col-span-4">
+            Other Client Type <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <input pInputText id="otherClientType" formControlName="otherClientType"
+                placeholder="Enter other client type" />
+            @if (getFieldError('otherClientType')) {
+            <small class="mt-1 block text-[11px] text-red-500">
+                Other Client Type is required.
+            </small>
+            }
+        </div>
+    </div>
+    }
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="effectiveDate" class="sm:col-span-4">
+            Effective Date <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <p-datepicker inputId="effectiveDate" formControlName="effectiveDate" [showIcon]="true" iconDisplay="input"
+                appendTo="body" dateFormat="mm/dd/yy" [showButtonBar]="true" [readonlyInput]="true"
+                placeholder="Select effective date" [fluid]="true" />
+            @if (getFieldError('effectiveDate')) {
+            <small class="mt-1 block text-[11px] text-red-500">Effective Date is required.</small>
+            }
+        </div>
+    </div>
+
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="active" class="sm:col-span-4">Status</label>
+        <div class="flex min-h-9 items-center gap-3 sm:col-span-8">
+            <p-toggleswitch inputId="active" formControlName="active" [class.pointer-events-none]="clientId <= 0"
+                [attr.aria-readonly]="clientId <= 0 || readOnly" />
+            <span class="text-[13px] text-[#344054]">
+                {{ demographicsForm.controls.active.value ? 'Active' : 'Inactive' }}
+            </span>
+        </div>
+    </div>
+
+    @if (!demographicsForm.controls.active.value) {
+    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+        <label for="terminationDate" class="sm:col-span-4">
+            Termination Date <span class="text-red-500">*</span>
+        </label>
+        <div class="min-w-0 sm:col-span-8">
+            <p-datepicker inputId="terminationDate" formControlName="terminationDate" [showIcon]="true"
+                iconDisplay="input" dateFormat="mm/dd/yy" [showButtonBar]="true" [readonlyInput]="true"
+                placeholder="Select termination date" [fluid]="true" />
+            @if (getFieldError('terminationDate')) {
+            <small class="mt-1 block text-[11px] text-red-500">Termination Date is required.</small>
+            }
+        </div>
+    </div>
+    }
+</div>

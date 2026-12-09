@@ -1,0 +1,54 @@
+<div class="min-h-dvh bg-slate-50">
+    <!-- Header -->
+    <app-header [menuOpen]="sidebarOpen()" [sidebarCollapsed]="sidebarCollapsed()" (menuToggle)="toggleSidebar()" />
+
+    <!-- Mobile Overlay -->
+    @if (sidebarOpen()) {
+    <button type="button" aria-label="Close navigation menu" (click)="closeSidebar()"
+        class="fixed inset-x-0 top-[60px] bottom-0 z-30 bg-slate-900/30 lg:hidden">
+    </button>
+    }
+
+    <!-- Sidebar -->
+    <aside id="main-sidebar" aria-label="Main navigation"
+        class="fixed top-0 bottom-0 left-0 z-[60] flex w-[250px] -translate-x-full flex-col overflow-visible border-r border-slate-200 bg-white transition-[width,transform] duration-[250ms] ease-in-out lg:translate-x-0"
+        [class]="(sidebarOpen() ? '!translate-x-0' : '') + (sidebarCollapsed() ? ' lg:w-[100px]' : '')">
+
+        <!-- Sidebar Logo Area -->
+        <div class="relative flex h-[60px] shrink-0 items-center border-b border-[#edf0f7] px-4"
+            [class]="sidebarCollapsed() ? 'lg:px-3' : ''">
+            <a [routerLink]="logoRoute()" aria-label="Connect dashboard"
+                class="flex min-w-0 items-center overflow-hidden">
+                @if (sidebarCollapsed()) {
+                <img src="/images/Connect_logo3.png" alt="CONNECT"
+                    class="block h-8 w-auto max-w-none shrink-0 object-contain" />
+                } @else {
+                <img src="/images/connect-logo.png" alt="CONNECT"
+                    class="block h-auto w-[166px] max-w-none shrink-0 object-contain" />
+                }
+            </a>
+
+            <!-- Desktop Sidebar Toggle: Right Edge -->
+            <button type="button" (click)="toggleSidebar()" [attr.aria-expanded]="!sidebarCollapsed()"
+                aria-controls="main-sidebar" aria-label="Toggle sidebar"
+                class="absolute top-[12px] -right-[16px] z-[70] hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#e9d5ff] bg-white text-[#7c3aed] shadow-[0_2px_8px_rgba(15,23,42,0.08)] transition-all duration-200 hover:border-[#c084fc] hover:bg-[#faf5ff] lg:flex">
+                <i class="pi !text-[18px]" [class.pi-angle-left]="!sidebarCollapsed()"
+                    [class.pi-angle-right]="sidebarCollapsed()"></i>
+            </button>
+        </div>
+
+        <!-- Existing Dynamic Sidebar -->
+        <div class="min-h-0 flex-1 overflow-visible">
+            <app-sidebar [collapsed]="sidebarCollapsed()" (menuSelected)="closeSidebar()" />
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex min-h-dvh min-w-0 flex-col pt-[60px] transition-[padding-left] duration-[250ms] ease-in-out lg:pl-[250px]"
+        [class.lg:!pl-[100px]]="sidebarCollapsed()">
+        <main id="main-content" class="min-w-0 flex-1 px-2 py-2 sm:px-3">
+            <router-outlet />
+        </main>
+        <app-footer />
+    </div>
+</div>

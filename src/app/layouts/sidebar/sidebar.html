@@ -1,0 +1,121 @@
+<nav class="relative z-[1] h-full overflow-x-hidden overflow-y-auto px-[10px] pt-[14px] pb-[30px] [scrollbar-color:#e2d7ef_transparent] [scrollbar-width:thin] max-lg:pt-3 max-lg:pb-6"
+    [class.lg:!px-[5px]]="collapsed" aria-label="Application navigation">
+    <div class="flex flex-col gap-2">
+        @for (project of projects(); track project.id) {
+        <div class="w-full min-w-0">
+            <!-- Project Button -->
+            <button #projectOrigin="cdkOverlayOrigin" cdkOverlayOrigin type="button"
+                class="flex min-h-[46px] w-full cursor-pointer items-center gap-3 rounded-[10px] border border-transparent bg-transparent px-[13px] py-[11px] text-left font-[inherit] text-sm font-bold text-[#344054] transition-[background-color,color,border-color] duration-[180ms] ease-in-out hover:bg-[#f8f4ff] hover:text-[#7c3aed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b5cf6] motion-reduce:transition-none"
+                [class]="(isProjectOpen(project.id) ? '!border-[#f3e8ff] !bg-[linear-gradient(90deg,#fce7f3,#f3e8ff)] !text-[#9333ea]' : '') +
+                    (collapsed ? ' lg:flex-col lg:justify-center lg:gap-1 lg:px-[2px] lg:py-[10px] lg:text-center' : '')"
+                [attr.aria-expanded]="collapsed ? flyoutProject()?.id === project.id : isProjectOpen(project.id)"
+                [attr.title]="project.label" (click)="toggleProject(project, projectOrigin)">
+                <i [class]="project.icon" class="w-5 shrink-0 text-center text-[17px]" aria-hidden="true"></i>
+                <span class="min-w-0 flex-1 leading-[1.4] [overflow-wrap:anywhere]"
+                    [class]="collapsed ? 'lg:flex-none lg:text-[11px] lg:leading-[1.2]' : ''">
+                    {{ project.label }}
+                </span>
+                <i class="pi ml-auto shrink-0 text-[#8b8ca5]" [class.pi-chevron-down]="isProjectOpen(project.id)"
+                    [class.pi-chevron-right]="!isProjectOpen(project.id)" [class.lg:!hidden]="collapsed"
+                    aria-hidden="true"></i>
+            </button>
+            <!-- Expanded Sidebar: Inline Menus -->
+            @if (!collapsed && isProjectOpen(project.id)) {
+            <div class="mt-[5px] pl-[2px]">
+                <ng-container [ngTemplateOutlet]="menuTree"
+                    [ngTemplateOutletContext]="{ items: project.items, depth: 0, ancestors: [] }"></ng-container>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</nav>
+
+<!-- Floating Menu for Collapsed Sidebar -->
+@if (collapsed && flyoutOrigin(); as origin) {
+<ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayPositions]="flyoutPositions"
+    [cdkConnectedOverlayOpen]="true" [cdkConnectedOverlayPush]="true" [cdkConnectedOverlayViewportMargin]="12"
+    [cdkConnectedOverlayPanelClass]="'connect-sidebar-overlay'" (overlayOutsideClick)="closeFlyout()">
+    @if (flyoutProject(); as project) {
+    <div
+        class="w-[290px] max-w-[calc(100vw-140px)] max-h-[calc(100dvh-100px)] overflow-hidden rounded-[16px] border border-[#eee3fa] bg-white shadow-[0_12px_35px_rgba(47,20,90,0.14)]">
+        <div
+            class="max-h-[calc(100dvh-350px)] overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-2 [scrollbar-width:thin] [scrollbar-color:#e2d7ef_transparent]">
+            <ng-container [ngTemplateOutlet]="menuTree"
+                [ngTemplateOutletContext]="{ items: project.items, depth: 0, ancestors: [] }"></ng-container>
+        </div>
+    </div>
+    }
+</ng-template>
+}
+
+<!-- Common Recursive Menu Template -->
+<ng-template #menuTree let-items="items" let-depth="depth" let-ancestors="ancestors">
+    <ul class="m-0 flex min-w-0 list-none flex-col gap-[2px] p-0"
+        [class]="depth > 0 ? 'ml-[14px] pl-2 max-lg:ml-[10px] max-lg:pl-[7px]' : ''">
+        @for (item of items; track item.id) {
+        <li class="m-0 min-w-0 p-0">
+            @if (item.children?.length) {
+            <!-- Expandable Parent Menu -->
+            <button type="button"
+                class="flex w-full min-w-0 cursor-pointer items-center gap-[11px] rounded-[9px] border-0 bg-transparent px-3 py-[9px] text-left font-[inherit] text-[13px] font-medium text-[#596475] no-underline transition-[background-color,color] duration-[180ms] ease-in-out hover:bg-[#f5f3ff] hover:text-[#7c3aed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b5cf6] motion-reduce:transition-none max-lg:min-h-10"
+                [class]="(isMenuOpen(item.id) ? '!bg-[#f8f5ff] !font-semibold !text-[#7c3aed]' : '') +
+                    (depth > 0 ? ' !py-2 !text-[12.5px]' : '')" [attr.aria-expanded]="isMenuOpen(item.id)"
+                [attr.aria-controls]="submenuId(item.id)" (click)="toggleMenu(item, ancestors)">
+                <span class="min-w-0 flex-1 leading-[1.45] [overflow-wrap:anywhere]">
+                    {{ item.label }}
+                </span>
+                <i class="pi ml-auto shrink-0 text-[#9ca3af]" [class.pi-chevron-down]="isMenuOpen(item.id)"
+                    [class.pi-chevron-right]="!isMenuOpen(item.id)" [class.!text-[#7c3aed]]="isMenuOpen(item.id)"
+                    aria-hidden="true"></i>
+            </button>
+            <!-- Nested Menu -->
+            @if (isMenuOpen(item.id)) {
+            <div class="min-w-0 pt-[3px] pb-1" [id]="submenuId(item.id)">
+                <ng-container [ngTemplateOutlet]="menuTree" [ngTemplateOutletContext]="{
+                        items: item.children,
+                        depth: depth + 1,
+                        ancestors: getChildAncestors(ancestors, item.id)
+                    }"></ng-container>
+            </div>
+            }
+            } @else if (item.route) {
+            <!-- Final Clickable Menu -->
+            <a class="flex w-full min-w-0 cursor-pointer items-center gap-[11px] rounded-[9px] border-0 bg-transparent px-3 py-[9px] text-left font-[inherit] text-[13px] font-medium text-[#596475] no-underline transition-[background-color,color] duration-[180ms] ease-in-out hover:bg-[#f5f3ff] hover:text-[#7c3aed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8b5cf6] motion-reduce:transition-none max-lg:min-h-10 [&.menu-active]:bg-[linear-gradient(90deg,#fce7f3,#f3e8ff)] [&.menu-active]:font-[650] [&.menu-active]:text-[#db2777]"
+                [class]="depth > 0 ? '!py-2 !text-[12.5px]' : ''" [routerLink]="item.route"
+                routerLinkActive="menu-active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"
+                (click)="onMenuSelected()">
+                <span class="min-w-0 flex-1 leading-[1.45] [overflow-wrap:anywhere]">
+                    {{ item.label }}
+                </span>
+            </a>
+            }
+            @else {
+            <!-- Non-navigable Module -->
+            <div class="flex w-full min-w-0 items-center gap-[11px] rounded-[9px] px-3 py-[9px] text-[13px] font-medium text-[#98a2b3]"
+                [class]="depth > 0 ? '!py-2 !text-[12.5px]' : ''">
+
+                <span class="min-w-0 flex-1 leading-[1.45] [overflow-wrap:anywhere]">
+                    {{ item.label }}
+                </span>
+
+            </div>
+            }
+        </li>
+        }
+    </ul>
+</ng-template>
+
+<!-- Sidebar Decoration -->
+<div class="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[250px] overflow-hidden bg-[linear-gradient(150deg,transparent_22%,#faf0ff_72%)]"
+    aria-hidden="true">
+    <div
+        class="absolute -bottom-[145px] -left-[120px] h-[230px] w-[380px] rotate-[30deg] rounded-[45%] bg-[linear-gradient(120deg,#ffa3e1,#7e39f2)]">
+    </div>
+    <div
+        class="absolute -bottom-[112px] -left-[185px] h-[230px] w-[380px] rotate-[30deg] rounded-[45%] bg-[linear-gradient(120deg,#ffc4f2,#e65ae6)] opacity-[0.68]">
+    </div>
+    <div
+        class="absolute -bottom-[195px] -left-[35px] h-[230px] w-[380px] rotate-[30deg] rounded-[45%] bg-[linear-gradient(120deg,#bd61f7,#5e22dc)] opacity-70">
+    </div>
+</div>

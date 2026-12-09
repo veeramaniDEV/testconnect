@@ -1,0 +1,33 @@
+<div class="space-y-3">
+    <h1 class="text-[22px] font-medium text-[#7c1ac5]">
+        CAPA Management
+    </h1>
+
+    <p-tabs [value]="activeTab()" (valueChange)="onTabChange($event)" class="tab_card">
+        <p-tablist>
+            <p-tab value="0">
+                Dashboard
+            </p-tab>
+            <p-tab value="1">
+                CAPA Log
+            </p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+            <p-tabpanel value="0">
+                @if (activeTab() === '0') {
+                <div>
+                    <app-capa-dashboard />
+                </div>
+                }
+            </p-tabpanel>
+            <p-tabpanel value="1">
+                @if (activeTab() === '1') {
+                <div>
+                    <app-capa-tracker />
+                </div>
+                }
+            </p-tabpanel>
+        </p-tabpanels>
+    </p-tabs>
+</div>

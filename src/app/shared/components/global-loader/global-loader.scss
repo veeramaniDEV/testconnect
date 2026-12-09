@@ -1,0 +1,76 @@
+
+.connect-loader {
+  position: relative;
+  width: 210px;
+  aspect-ratio: 405 / 225;
+  isolation: isolate;
+}
+
+.connect-loader-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.connect-loader-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 80%
+  );
+
+  background-size: 250% 100%;
+  background-position: 130% center;
+
+  -webkit-mask-image: url('/images/Connect_logo3.png');
+  mask-image: url('/images/Connect_logo3.png');
+
+  -webkit-mask-size: contain;
+  mask-size: contain;
+
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  animation: connectLightFlow 2s linear infinite;
+}
+
+@keyframes connectLightFlow {
+  from {
+    background-position: 130% center;
+  }
+
+  to {
+    background-position: -130% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect-loader-light {
+    animation: none;
+  }
+}
+
+.connect-infinity-loader {
+  display: block;
+  width: 150px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(185, 138, 255, 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect-infinity-loader {
+    filter: none;
+  }
+}

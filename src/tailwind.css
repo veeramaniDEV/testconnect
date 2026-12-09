@@ -1,0 +1,409 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
+
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme {
+  --color-connect-primary: #6a25de;
+  --color-connect-violet: #7c1ac5;
+  --color-connect-pink: #f31c98;
+  --color-connect-text: #0a102b;
+  --color-connect-muted: #7a83a0;
+  --color-connect-surface: #f5f6fc;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--color-connect-text);
+}
+
+/* CONNECT authentication input autofill */
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus,
+.auth-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #14213e !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  caret-color: #14213e;
+}
+
+/* Excel button */
+button.connect-excel-button .p-button-icon {
+  font-size: 22px !important;
+}
+
+/* CONNECT Confirmation Dialog */
+.connect-confirm-dialog {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.connect-confirm-dialog .p-dialog-header {
+  background: #faf7ff !important;
+  border-bottom: 1px solid #eee5fa;
+  padding: 8px 16px;
+}
+
+.connect-confirm-dialog .p-dialog-title,
+.connect-confirm-dialog .p-confirmdialog-icon {
+  color: #7c1ac5 !important;
+}
+
+.connect-confirm-dialog .p-dialog-content {
+  align-items: center !important;
+  padding-top: 20px;
+}
+
+.connect-confirm-dialog .connect-dialog-delete {
+  background: #7c1ac5 !important;
+  border-color: #7c1ac5 !important;
+}
+
+.connect-confirm-dialog .connect-dialog-cancel {
+  background: #ffffff !important;
+  color: #596475 !important;
+  border: 1px solid #ded5eb !important;
+}
+
+/* CONNECT | Global PrimeNG 21 single-line form controls */
+:root {
+  --connect-control-height: 36px;
+  --connect-control-font-size: 14px;
+  --connect-control-radius: 8px;
+  --connect-control-border: #d1d9e6;
+}
+
+/* InputText, InputMask, InputNumber and DatePicker text input */
+input.p-inputtext:not(.p-inputotp-input):not(.p-select-filter),
+input.p-inputmask,
+.p-inputnumber-input {
+  box-sizing: border-box;
+  height: var(--connect-control-height);
+  min-height: var(--connect-control-height);
+  border-radius: var(--connect-control-radius);
+  border-color: var(--connect-control-border);
+  font-size: var(--connect-control-font-size);
+}
+
+/* Padding for regular form inputs. Exclude embedded inputs where PrimeNG controls padding. */
+input.p-inputtext:not(.p-inputotp-input):not(.p-select-filter):not(.p-inputnumber-input) {
+  padding-inline: 12px;
+}
+
+/* Select and MultiSelect root elements */
+.p-select,
+.p-multiselect {
+  box-sizing: border-box;
+  height: var(--connect-control-height);
+  min-height: var(--connect-control-height);
+  border-radius: var(--connect-control-radius);
+  border-color: var(--connect-control-border);
+}
+
+.p-select .p-select-label,
+.p-multiselect .p-multiselect-label {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding-block: 0;
+  font-size: var(--connect-control-font-size);
+}
+
+/* Make PrimeNG InputMask fill the remaining phone-row width */
+.connect-phone-input {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* Match text size on DatePicker text inputs */
+.p-datepicker .p-datepicker-input {
+  height: var(--connect-control-height);
+  font-size: var(--connect-control-font-size);
+}
+
+/* Intentionally not styling: OTP boxes, multiline textarea, radio/toggle,
+   file pickers, dialog buttons and multiline/select chip layouts. */
+
+/* Full-width controls in standard form layouts */
+input.p-inputtext:not(.p-inputotp-input):not(.p-select-filter),
+.p-select,
+.p-multiselect,
+.p-datepicker,
+.p-inputnumber {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Standard field labels (not radio, upload or button labels) */
+label {
+  font-size: 14px;
+  /* font-weight: 500; */
+  color: #344054;
+}
+
+/* Country code has a compact width even with global full-width controls */
+.p-select.connect-country-code {
+  width: 123px;
+  min-width: 123px;
+}
+
+.p-select-option,
+.p-multiselect-option {
+  font-size: var(--connect-control-font-size);
+  padding: 8px 12px;
+}
+
+
+/* Global PrimeNG Table Styling */
+.p-datatable {
+  width: 100%;
+  min-width: 0;
+}
+
+.p-datatable .p-datatable-table th,
+.p-datatable .p-datatable-table td {
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+/* Table Header */
+.p-datatable .p-datatable-thead>tr>th {
+  padding: 10px 12px;
+  white-space: nowrap;
+  background: #faf7ff !important;
+  color: #596475 !important;
+  font-size: 12px !important;
+}
+
+/* Compact table body rows */
+.p-datatable .p-datatable-tbody>tr>td {
+  padding: 4px 10px;
+  white-space: nowrap;
+  color: #334155 !important;
+  font-size: 12px !important;
+}
+
+.p-tag {
+  font-weight: normal;
+}
+
+textarea.p-inputtext {
+  font-size: var(--connect-control-font-size);
+  border-radius: var(--connect-control-radius);
+  border-color: var(--connect-control-border);
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+
+.p-datatable .p-datatable-sort-icon {
+  width: 10px;
+  height: 10px;
+  font-size: 10px;
+}
+
+/* CONNECT native checkboxes */
+.connect-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-connect-violet);
+  cursor: pointer;
+}
+
+/* CONNECT field labels used outside label elements */
+.connect-field-label {
+  font-size: 14px;
+  color: #344054;
+}
+
+.tab_card {
+  padding: 0px 12px;
+  border: 1px solid var(--surface-border);
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 0px 2px, rgba(0, 0, 0, 0.14) 0px 2px 4px;
+  background-color: #ffffff;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ==================== Global PrimeNG Primary Button ==================== */
+.p-button:not(.p-button-secondary):not(.p-button-danger):not(.p-button-success):not(.p-button-warn):not(.p-button-info):not(.p-button-help):not(.p-button-contrast):not(.p-button-text):not(.p-button-outlined):not(.p-button-link):not(.connect-action-edit):not(.connect-action-view):not(.connect-action-delete):not(.connect-action-export) {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #7c1ac5;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  /* box-shadow: 0 7px 18px rgba(124, 26, 197, 0.18); */
+  transition: background-color 150ms ease;
+}
+
+.p-button:not(.p-button-secondary):not(.p-button-danger):not(.p-button-success):not(.p-button-warn):not(.p-button-info):not(.p-button-help):not(.p-button-contrast):not(.p-button-text):not(.p-button-outlined):not(.p-button-link):not(.connect-action-edit):not(.connect-action-view):not(.connect-action-delete):not(.connect-action-export):hover:not(:disabled) {
+  background: #6815a8;
+}
+
+.p-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================== CONNECT Secondary Button ==================== */
+.p-button.p-button-secondary {
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #e9e3f2;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #596475;
+  font-size: 13px;
+  font-weight: 600;
+  /* box-shadow: 0 7px 18px rgba(124, 26, 197, 0.18); */
+  transition: background-color 150ms ease;
+}
+
+.p-button.p-button-secondary:hover:not(:disabled) {
+  background: #faf7ff;
+  border-color: #e9e3f2;
+  color: #596475;
+}
+
+.p-button.p-button-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================== CONNECT Danger Button ==================== */
+.p-button.p-button-danger {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  /* box-shadow: 0 7px 18px rgba(220, 38, 38, 0.18); */
+  transition: background-color 150ms ease;
+}
+
+.p-button.p-button-danger:hover:not(:disabled) {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.p-button.p-button-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================== Global Grid Action Buttons ==================== */
+.p-button.connect-action-export {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: none;
+  transition: background-color 150ms ease;
+}
+
+.p-button.connect-action-export:hover:not(:disabled) {
+  background: #15803d;
+  color: #ffffff;
+}
+
+.p-button.connect-action-export .p-button-icon {
+  font-size: 16px;
+}
+
+.p-button.connect-action-edit,
+.p-button.connect-action-view,
+.p-button.connect-action-delete {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: background-color 150ms ease;
+}
+
+/* Edit and View */
+.p-button.connect-action-edit,
+.p-button.connect-action-view {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+.p-button.connect-action-edit:hover:not(:disabled),
+.p-button.connect-action-view:hover:not(:disabled) {
+  background: #e9d5ff;
+  color: #7c3aed;
+}
+
+/* Delete */
+.p-button.connect-action-delete {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.p-button.connect-action-delete:hover:not(:disabled) {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+/* Icon size */
+.p-button.connect-action-edit .p-button-icon,
+.p-button.connect-action-view .p-button-icon,
+.p-button.connect-action-delete .p-button-icon {
+  font-size: 13px;
+}
+
+/* Disabled */
+.p-button.connect-action-edit:disabled,
+.p-button.connect-action-view:disabled,
+.p-button.connect-action-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Global PrimeNG MultiSelect vertical alignment */
+.p-multiselect {
+  display: flex;
+  align-items: center;
+}
+
+.p-multiselect .p-multiselect-label-container {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.p-multiselect .p-multiselect-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding-block: 0;
+  line-height: normal;
+}
+
+.p-multiselect .p-multiselect-dropdown,
+.p-multiselect .p-multiselect-clear-icon {
+  align-self: center;
+}

@@ -1,0 +1,117 @@
+<header
+    class="fixed top-0 right-0 left-0 z-50 flex h-[60px] items-center border-b border-[#edf0f7] bg-white shadow-[0_2px_20px_#24214c06] transition-[left] duration-[250ms] ease-in-out lg:left-[250px]"
+    [class.lg:!left-[100px]]="sidebarCollapsed">
+    <!-- Mobile Menu Button -->
+    <button type="button"
+        class="ml-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border-0 bg-transparent text-[#151d46] hover:bg-[#f5f0ff] lg:hidden"
+        (click)="menuToggle.emit()" [attr.aria-expanded]="menuOpen" aria-controls="main-sidebar"
+        aria-label="Toggle sidebar">
+        <i class="pi pi-bars !text-[20px]"></i>
+    </button>
+
+    <!-- Right Side -->
+    <div class="flex min-w-0 flex-1 items-center gap-5 px-[16px] max-[1050px]:px-4 max-[620px]:gap-[9px]">
+        <!-- Notifications -->
+        <button type="button"
+            class="relative ml-auto h-10 w-10 cursor-pointer rounded-xl border-0 bg-transparent text-[#151d46] hover:bg-[#f5f0ff]"
+            aria-label="Notifications" title="Notifications">
+            <i class="pi pi-bell !text-[20px]"></i>
+            <span
+                class="absolute top-1 right-[7px] h-[10px] w-[10px] rounded-full border-2 border-white bg-[#ff2398]"></span>
+        </button>
+
+        <!-- Profile -->
+        <div #profileContainer class="relative">
+            <button type="button"
+                class="flex cursor-pointer items-center gap-[11px] rounded-full border-0 bg-transparent text-[#172043] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
+                (click)="toggleProfile()" [attr.aria-expanded]="profileOpen()" aria-controls="connect-profile-menu"
+                aria-label="User profile menu">
+                <span
+                    class="grid h-[38px] w-[38px] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#7c1ac5] text-sm font-bold text-white shadow-[0_3px_10px_rgba(124,26,197,0.18)] max-[620px]:h-[37px] max-[620px]:w-[37px]">
+                    @if (profileImage(); as photo) {
+                    <img [src]="photo" alt="Profile" (error)="onProfileImageError()"
+                        class="h-full w-full object-cover" />
+                    } @else {
+                    <i class="pi pi-user !text-[18px] !text-[#7c1ac5]"></i>
+                    }
+                </span>
+            </button>
+
+            @if (profileOpen()) {
+            <div id="connect-profile-menu"
+                class="absolute top-[48px] right-0 z-[100] w-[290px] max-w-[calc(100vw-32px)] overflow-hidden rounded-[16px] border border-[#eee3fa] bg-white shadow-[0_18px_50px_rgba(47,20,90,0.18)]">
+                <!-- Profile Information -->
+                <div
+                    class="bg-[linear-gradient(120deg,#7022e8_0%,#a524c5_52%,#ed1998_100%)] px-[22px] pt-[22px] pb-[20px] text-white">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="grid h-[48px] w-[48px] shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-white/80 bg-white text-[20px] font-bold text-[#8427de] shadow-sm">
+                            @if (profileImage(); as photo) {
+                            <img [src]="photo" alt="Profile" (error)="onProfileImageError()"
+                                class="h-full w-full object-cover" />
+                            } @else {
+                            {{ profileInitials() }}
+                            }
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="truncate text-[16px] font-bold text-white">
+                                {{ profileName() }}
+                            </h3>
+                            <p class="mt-1 text-[12px] text-white/90">
+                                {{ userRoleName() }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Email -->
+                    <div class="mt-[12px] flex min-w-0 items-center gap-3 rounded-xl bg-white/15 px-3 py-[11px]">
+                        <i class="pi pi-envelope shrink-0 !text-[16px] text-white"></i>
+                        <span class="min-w-0 truncate text-[12px] font-medium text-white" [title]="profileEmail()">
+                            {{ profileEmail() }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Profile Menu Items -->
+                <div class="space-y-2 px-3 pt-2 pb-2">
+                    <a routerLink="/app/connect/user-profile/my-profile" (click)="closeProfile()"
+                        class="flex min-h-[40px] items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-[#344054] no-underline transition-colors duration-200 hover:bg-[#f8f3ff] hover:text-[#7c3aed]">
+                        <span
+                            class="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] bg-[#f5edff] text-[#8b32e9]">
+                            <i class="pi pi-user !text-[15px]"></i>
+                        </span>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a routerLink="/app/connect/user-profile/change-password" (click)="closeProfile()"
+                        class="flex min-h-[40px] items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-[#344054] no-underline transition-colors duration-200 hover:bg-[#f8f3ff] hover:text-[#7c3aed]">
+                        <span
+                            class="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] bg-[#f5edff] text-[#8b32e9]">
+                            <i class="pi pi-lock !text-[15px]"></i>
+                        </span>
+                        <span>Change Password</span>
+                    </a>
+
+                    <a routerLink="/app/connect/user-profile/login-history" (click)="closeProfile()"
+                        class="flex min-h-[40px] items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-[#344054] no-underline transition-colors duration-200 hover:bg-[#f8f3ff] hover:text-[#7c3aed]">
+                        <span
+                            class="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] bg-[#f5edff] text-[#8b32e9]">
+                            <i class="pi pi-history !text-[15px]"></i>
+                        </span>
+                        <span>Login History</span>
+                    </a>
+                </div>
+
+                <!-- Logout -->
+                <div class="mx-3 border-t border-[#eee6f5] px-0 pt-3 pb-3">
+                    <button type="button" (click)="logout()" [disabled]="isLoggingOut()"
+                        class="flex h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 bg-[linear-gradient(100deg,#7022e8_0%,#a524c5_48%,#ed1998_100%)] text-[14px] font-semibold text-white shadow-[0_6px_15px_rgba(173,54,199,0.15)] transition-[filter] duration-200 hover:brightness-110">
+                        <i class="pi pi-power-off !text-[17px]"></i>
+                        <span>{{ isLoggingOut() ? 'Logging out...' : 'Logout' }}</span>
+                    </button>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</header>

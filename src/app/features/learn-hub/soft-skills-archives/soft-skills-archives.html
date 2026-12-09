@@ -1,0 +1,72 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+<p-confirmDialog [baseZIndex]="10000" styleClass="connect-confirm-dialog" />
+
+<div class="space-y-3">
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-[22px] font-medium text-[#7c1ac5]">Soft Skills Archives</h1>
+        <p-button label="Add Archive" icon="pi pi-plus" (onClick)="addArchive()" />
+    </div>
+
+    <!-- Archives List -->
+    <div
+        class="overflow-hidden rounded-[16px] border border-[#e9e3f2] bg-white p-4 shadow-[0_8px_30px_rgba(47,20,90,0.05)]">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <input #searchBox pInputText type="text" placeholder="Search archives..." class="w-full max-w-[250px]"
+                (input)="onSearch(searchBox.value)" />
+
+            <p-button icon="pi pi-file-excel" severity="success" ariaLabel="Export Excel" class="connect-excel-button"
+                [disabled]="isLoading() || !archives().length" (onClick)="exportExcel()" />
+        </div>
+
+        <p-table #archiveTable [value]="archives()" [loading]="isLoading()"
+            [globalFilterFields]="['meetingName', 'subjectName', 'fileName', 'createdBy']" [scrollable]="true"
+            [showGridlines]="true" size="small" class="connect-compact-table" dataKey="downId">
+
+            <ng-template #header>
+                <tr>
+                    <th class="text-center" style="width: 150px">Actions</th>
+                    <th pSortableColumn="meetingName">
+                        Training Name <p-sortIcon field="meetingName" />
+                    </th>
+                    <th pSortableColumn="subjectName">Subject Name <p-sortIcon field="subjectName" /></th>
+                    <th>Filename</th>
+                    <th pSortableColumn="createdDate">Created Date <p-sortIcon field="createdDate" /></th>
+                    <th>Created By</th>
+                </tr>
+            </ng-template>
+
+            <ng-template #body let-row>
+                <tr>
+                    <!-- View / Download / Delete Actions -->
+                    <td>
+                        <div class="flex items-center justify-center gap-2">
+                            <p-button icon="pi pi-eye" styleClass="connect-action-view" ariaLabel="View or print PDF"
+                                [disabled]="!row.hasFile || busyFileId() !== null" (onClick)="viewPdf(row)" />
+
+                            <p-button icon="pi pi-download" styleClass="connect-action-view" ariaLabel="Download PDF"
+                                [disabled]="!row.hasFile || busyFileId() !== null" (onClick)="downloadPdf(row)" />
+
+                            <p-button icon="pi pi-trash" styleClass="connect-action-delete" ariaLabel="Delete archive"
+                                [disabled]="isDeleting()" (onClick)="deleteArchive(row)" />
+                        </div>
+                    </td>
+
+                    <td>{{ row.meetingName || '-' }}</td>
+                    <td>{{ row.subjectName || '-' }}</td>
+                    <td>{{ row.fileName || '-' }}</td>
+                    <td>{{ row.createdDate ? (row.createdDate | date:'MM-dd-yyyy hh:mm a') : '-' }}</td>
+                    <td>{{ row.createdBy || '-' }}</td>
+                </tr>
+            </ng-template>
+
+            <ng-template #emptymessage>
+                <tr>
+                    <td colspan="6" class="py-5 text-center text-[#7a83a0]">
+                        No archives found.
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

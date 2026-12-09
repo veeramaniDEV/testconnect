@@ -1,0 +1,78 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+
+<div class="space-y-3">
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-[22px] font-medium text-[#7c1ac5]">Add Soft Skills Archive</h1>
+        <p-button severity="secondary" label="Back to Archives" icon="pi pi-arrow-left" (onClick)="backToArchives()" />
+    </div>
+
+    <!-- Archive Details -->
+    <div
+        class="overflow-hidden rounded-[16px] border border-[#e9e3f2] bg-white p-5 shadow-[0_8px_30px_rgba(47,20,90,0.05)]">
+        <form [formGroup]="archiveForm" (ngSubmit)="save()" novalidate>
+
+            <!-- Archive Details -->
+            <section class="space-y-3">
+                <h3 class="border-b-2 border-[#7c1ac5] pb-1 text-[14px] font-semibold text-[#7c1ac5]">
+                    Archive Details
+                </h3>
+
+                <div class="grid grid-cols-1 gap-x-7 gap-y-4 xl:grid-cols-2">
+
+                    <!-- Training Name -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="archiveMeetingName" class="sm:col-span-4">
+                            Training Name <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input pInputText id="archiveMeetingName" formControlName="meetingName"
+                                placeholder="Enter training name" class="w-full" />
+                            @if (getFieldError('meetingName')) {
+                            <small class="text-[11px] text-red-500">Training Name is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Subject Name -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="archiveSubjectName" class="sm:col-span-4">
+                            Subject Name <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input pInputText id="archiveSubjectName" formControlName="subjectName"
+                                placeholder="Enter subject name" class="w-full" />
+                            @if (getFieldError('subjectName')) {
+                            <small class="text-[11px] text-red-500">Subject Name is required.</small>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Upload PDF -->
+                    <div class="grid min-w-0 grid-cols-1 items-center gap-1.5 sm:grid-cols-12 sm:gap-3">
+                        <label for="archivePdf" class="sm:col-span-4">
+                            Upload PDF <span class="text-red-500">*</span>
+                        </label>
+                        <div class="min-w-0 sm:col-span-8">
+                            <input id="archivePdf" type="file" accept=".pdf,application/pdf"
+                                (change)="onFileSelected($event)"
+                                class="block w-full rounded-lg border border-[#e9e3f2] bg-white p-2 text-[13px]" />
+                            <small class="mt-1 block text-[11px] text-[#7a83a0]">
+                                PDF files only.
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Form Actions -->
+            <div class="mt-5 flex items-center justify-end gap-3 border-t border-[#edf0f5] pt-3">
+                <p-button type="button" label="Cancel" severity="secondary" [disabled]="isSaving()"
+                    (onClick)="backToArchives()" />
+                <p-button type="submit" label="Create Archive" icon="pi pi-plus" [loading]="isSaving()"
+                    [disabled]="isSaving()" />
+            </div>
+        </form>
+    </div>
+</div>
