@@ -79,27 +79,8 @@ const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     label: 'Connect',
     icon: 'pi pi-desktop',
     items: [
-      page('Dashboard', 'pi pi-home'),
-      page('Production', 'pi pi-chart-bar'),
-      page('View SOP', 'pi pi-book'),
-      page('CAPA Tracker', 'pi pi-check-square'),
-      group('Analytics', [
-        page('By Client'),
-        page('By Processor'),
-        page('Employee Monitor')
-      ], 'pi pi-chart-bar'),
-      page('Reports', 'pi pi-file'),
-      group('Setting', [
-        page('User Management'),
-        page('Client Management'),
-        group('Masters', [page('Role Types')], 'pi pi-sitemap'),
-        // group('SPLI', [page('BDM'), page('Agency')], 'pi pi-sitemap')
-      ], 'pi pi-cog', SUPER_ADMIN_ONLY),
-      group('User profile', [
-        page('My profile'),
-        page('change password'),
-        page('login history')
-      ], 'pi pi-user')
+      page('Home', 'pi pi-home', undefined, '/app/connect/home'),
+      page('Workspace', 'pi pi-th-large', undefined, '/app/connect/workspace')
     ]
   },
   {
@@ -182,18 +163,39 @@ const PROJECT_DEFINITIONS: ProjectDefinition[] = [
         page('Approve 3rd Attempt')
       ], 'pi pi-check-circle')
     ]
+  },
+  {
+    id: 'user-profile',
+    label: 'User Profile',
+    icon: 'pi pi-user',
+    items: [
+      page('My Profile', 'pi pi-user', undefined, '/app/connect/user-profile/my-profile'),
+      page('Change Password', 'pi pi-lock', undefined, '/app/connect/user-profile/change-password'),
+      page('Login History', 'pi pi-history', undefined, '/app/connect/user-profile/login-history')
+    ]
   }
 ];
 
 function getAllowedProjectIds(role: UserRole): readonly string[] {
-  if (role === UserRole.SuperAdmin) return ['connect', 'connect-portal', 'learn-hub'];
-  if (role === UserRole.Client) return ['connect-portal', 'learn-hub'];
-  if (role === UserRole.User || role === UserRole.Manager) return ['connect', 'learn-hub'];
-  if (LEARN_HUB_ROLES.includes(role)) return ['learn-hub'];
+  if (role === UserRole.SuperAdmin) {
+    return ['connect', 'connect-portal', 'learn-hub', 'user-profile'];
+  }
+  if (role === UserRole.Client) {
+    return ['connect-portal', 'learn-hub', 'user-profile'];
+  }
+  if (role === UserRole.User || role === UserRole.Manager) {
+    return ['connect', 'learn-hub', 'user-profile'];
+  }
+  if (LEARN_HUB_ROLES.includes(role)) {
+    return ['learn-hub', 'user-profile'];
+  }
   return [];
 }
 
-export function getSidebarProjectsByRole(role: UserRole | null): SidebarProject[] {
+export function getSidebarProjectsByRole(
+  role: UserRole | null,
+  hasSelectedClient = false
+): SidebarProject[] {
   if (role === null) return [];
 
   const allowedProjectIds = getAllowedProjectIds(role);
@@ -201,12 +203,13 @@ export function getSidebarProjectsByRole(role: UserRole | null): SidebarProject[
     .filter(definition => allowedProjectIds.includes(definition.id))
     .map(definition => {
       let items = filterMenusByRole(definition.items, role);
-      if (role === UserRole.User && definition.id === 'connect') {
-        items = items.filter(item => item.label !== 'Analytics');
+      if (definition.id === 'connect' && !hasSelectedClient) {
+        items = items.filter(item => item.label !== 'Workspace');
       }
       return project(definition, items);
     })
-    .filter(item => item.items.length > 0);
+    .filter(project => project.items.length > 0);
 }
 
-export const SIDEBAR_PROJECTS: SidebarProject[] = getSidebarProjectsByRole(UserRole.SuperAdmin);
+export const SIDEBAR_PROJECTS: SidebarProject[] =
+  getSidebarProjectsByRole(UserRole.SuperAdmin, true);

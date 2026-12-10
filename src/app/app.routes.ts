@@ -6,6 +6,7 @@ import { SIDEBAR_PROJECTS } from './layouts/data/sidebar-menu.data';
 import { SidebarMenuItem } from './core/interface/sidebar-menu.models';
 import { authGuard } from './core/guards/auth.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { clientSelectionGuard } from './core/guards/client-selection.guard';
 const SUPER_ADMIN_ONLY: UserRole[] = [
   UserRole.SuperAdmin
 ];
@@ -101,7 +102,7 @@ const appLandingGuard: CanActivateFn = () => {
     case UserRole.SuperAdmin:
     case UserRole.Manager:
     case UserRole.User:
-      return router.createUrlTree(['/app/connect/dashboard']);
+      return router.createUrlTree(['/app/connect/home']);
     case UserRole.LMSAdmin:
     case UserRole.Auditor:
     case UserRole.TeamLead:
@@ -189,16 +190,39 @@ export const routes: Routes = [
           import('./features/placeholder/placeholder')
             .then(m => m.Placeholder)
       },
+      // CONNECT - Home
       {
-        path: 'connect/dashboard',
-        title: 'Dashboard | CONNECT',
+        path: 'connect/home',
+        title: 'Home | CONNECT',
         data: {
-          pageTitle: 'Dashboard',
+          pageTitle: 'Home',
           allowedRoles: CONNECT_ROLES
         },
         loadComponent: () =>
-          import('./features/dashboard/dashboard')
-            .then(m => m.Dashboard)
+          import('./features/test/home/home')
+            .then(m => m.Home)
+      },
+      // CONNECT - Workspace
+      {
+        path: 'connect/workspace',
+        title: 'Workspace | CONNECT',
+        data: {
+          pageTitle: 'Workspace',
+          allowedRoles: CONNECT_ROLES
+        },
+        loadComponent: () =>
+          import('./features/test/workspace/workspace')
+            .then(m => m.Workspace)
+      },
+      {
+        path: 'connect',
+        redirectTo: 'connect/home',
+        pathMatch: 'full'
+      },
+      {
+        path: 'connect/dashboard',
+        redirectTo: 'connect/workspace',
+        pathMatch: 'full'
       },
       {
         path: 'connect/production',

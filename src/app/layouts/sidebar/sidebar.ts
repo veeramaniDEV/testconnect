@@ -10,6 +10,7 @@ import { getSidebarProjectsByRole } from '../data/sidebar-menu.data';
 import { SidebarProject, SidebarMenuItem } from '../../core/interface/sidebar-menu.models';
 import { SoftSkillsService } from '../../core/services/soft-skills.service';
 import { buildSoftSkillsResourceMenu } from '../data/soft-skills-sidebar.mapper';
+import { ClientSelectionService } from '../../core/services/client-selection.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -23,6 +24,7 @@ export class Sidebar {
   private readonly router = inject(Router);
   private readonly sessionState = inject(SessionStateService);
   private _collapsed = false;
+  private readonly clientSelection = inject(ClientSelectionService);
 
   // Sidebar collapse is controlled by MainLayout
   @Input()
@@ -38,26 +40,23 @@ export class Sidebar {
   @Output() menuSelected = new EventEmitter<void>();
 
   // Role-based sidebar projects
+  // Role-based and client-based sidebar projects
   readonly projects = computed<SidebarProject[]>(() => {
-
     const baseProjects = getSidebarProjectsByRole(
-      this.sessionState.userRole()
+      this.sessionState.userRole(),
+      this.clientSelection.hasSelectedClient()
     );
 
     const dynamicItems = this.softSkillsItems();
 
     return baseProjects.map(project => {
-
       if (project.id !== 'learn-hub') {
         return project;
       }
 
       return {
         ...project,
-        items: this.mergeSoftSkillsItems(
-          project.items,
-          dynamicItems
-        )
+        items: this.mergeSoftSkillsItems(project.items, dynamicItems)
       };
     });
   });
@@ -126,8 +125,14 @@ export class Sidebar {
         }
 
         const currentFlyout = this.flyoutProject();
-        if (currentFlyout && !availableProjects.some(project => project.id === currentFlyout.id)) {
-          this.closeFlyout();
+        if (currentFlyout) {
+          const updatedProject = availableProjects.find(project => project.id === currentFlyout.id);
+
+          if (updatedProject) {
+            this.flyoutProject.set(updatedProject);
+          } else {
+            this.closeFlyout();
+          }
         }
 
         // Open project matching current route

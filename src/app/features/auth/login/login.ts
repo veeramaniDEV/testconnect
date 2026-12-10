@@ -198,20 +198,20 @@ export class Login {
     try {
       this.sessionState.setSession(response);
 
-      const dashboardUrl = role === UserRole.Client
+      const landingUrl = role === UserRole.Client
         ? '/app/connect-portal/dashboard'
-        : '/app/connect/dashboard';
+        : '/app/connect/home';
 
-      const navigated = await this.router.navigateByUrl(dashboardUrl);
+      const navigated = await this.router.navigateByUrl(landingUrl, { replaceUrl: true });
 
       if (!navigated) {
         this.sessionState.clearSession();
-        this.showMessage('error', 'Navigation Failed', 'Dashboard navigation was cancelled.');
+        this.showMessage('error', 'Navigation Failed', 'Application navigation was cancelled.');
       }
     } catch (error) {
       this.sessionState.clearSession();
-      console.error('Dashboard navigation error:', error);
-      this.showMessage('error', 'Navigation Failed', 'Unable to open the dashboard.');
+      console.error('Application navigation error:', error);
+      this.showMessage('error', 'Navigation Failed', 'Unable to open the application.');
     }
   }
 

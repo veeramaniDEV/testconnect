@@ -11,9 +11,46 @@
 
     <!-- Right Side -->
     <div class="flex min-w-0 flex-1 items-center gap-5 px-[16px] max-[1050px]:px-4 max-[620px]:gap-[9px]">
+
+        <div class="flex-1"></div>
+
+        <!-- Client Selection -->
+        @if (canSelectClient()) {
+        <div class="flex min-w-0 items-center gap-2">
+
+            <label for="headerClient" class="hidden whitespace-nowrap text-[13px] font-medium text-[#344054] md:block">
+                Client List
+            </label>
+
+            <p-select inputId="headerClient" [options]="clientOptions()" [ngModel]="selectedClientId()"
+                (ngModelChange)="onClientChange($event)" optionLabel="name" optionValue="id" placeholder="Select Client"
+                [filter]="true" filterBy="name" [showClear]="true" [loading]="isLoadingClients()"
+                [disabled]="isLoadingClients()" appendTo="body" size="small"
+                class="!h-[36px] w-[220px] max-[620px]:w-[145px]">
+
+                <ng-template #selectedItem let-client>
+                    @if (client) {
+                    <div class="flex min-w-0 items-center gap-2">
+                        <!-- <i class="pi pi-building shrink-0 text-[#7c1ac5]"></i> -->
+                        <span class="truncate">{{ client.name }}</span>
+                    </div>
+                    }
+                </ng-template>
+
+                <ng-template #item let-client>
+                    <div class="flex items-center gap-2">
+                        <!-- <i class="pi pi-building text-[#7c1ac5]"></i> -->
+                        <span>{{ client.name }}</span>
+                    </div>
+                </ng-template>
+
+            </p-select>
+        </div>
+        }
+
         <!-- Notifications -->
         <button type="button"
-            class="relative ml-auto h-10 w-10 cursor-pointer rounded-xl border-0 bg-transparent text-[#151d46] hover:bg-[#f5f0ff]"
+            class="relative h-10 w-10 shrink-0 cursor-pointer rounded-xl border-0 bg-transparent text-[#151d46] hover:bg-[#f5f0ff]"
             aria-label="Notifications" title="Notifications">
             <i class="pi pi-bell !text-[20px]"></i>
             <span
