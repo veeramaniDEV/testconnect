@@ -1,4 +1,8 @@
+<p-toast position="top-right" [baseZIndex]="10000" />
+
 <div class="space-y-3">
+
+    @if (selectedClient(); as client) {
 
     <!-- Page Header -->
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -6,40 +10,446 @@
             Workspace
         </h1>
 
-        @if (selectedClient()) {
-        <div class="flex items-center gap-2 rounded-lg bg-purple-50 px-3 py-2 text-[13px] font-medium text-[#7c1ac5]">
+        <div
+            class="flex items-center gap-2 rounded-lg border border-purple-100 bg-purple-50 px-3 py-2 text-[13px] font-medium text-[#7c1ac5]">
             <i class="pi pi-building"></i>
             {{ clientName() }}
         </div>
-        }
     </div>
 
-    @if (selectedClient()) {
-    <div class="rounded-xl border border-surface-200 bg-surface-0 p-5 shadow-sm">
+    <!-- Workspace Container -->
+    <div
+        class="overflow-hidden rounded-[14px] border border-[#e9e3f2] bg-white shadow-[0_4px_20px_rgba(47,20,90,0.04)]">
 
-        <h2 class="text-lg font-semibold text-[#7c1ac5]">
-            Welcome to {{ clientName() }} Workspace
-        </h2>
+        <!-- Workspace Navigation Header -->
+        <!-- <div class="border-b border-[#f0ebf7] bg-[linear-gradient(90deg,#fff,#fcf9ff)] px-3 py-3">
 
-        <p class="mt-2 text-sm text-surface-500">
-            Access your client-specific production activities, reports and operational tools.
-        </p>
+            <div
+                class="grid grid-cols-2 gap-2 sm:grid-cols-4 2xl:grid-cols-8">
+
+                @for (menu of menus; track menu.id) {
+
+                <button type="button"
+                    (click)="selectTab(menu.id)"
+                    [attr.aria-pressed]="activeTab() === menu.id"
+                    [title]="menu.description"
+                    class="group flex min-h-[76px] min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-center transition-all duration-200"
+                    [class]="activeTab() === menu.id
+                        ? 'border-[#7c1ac5] bg-[#7c1ac5] text-white shadow-[0_4px_12px_rgba(124,26,197,0.18)]'
+                        : 'border-[#ede7f4] bg-white text-[#596475] hover:border-[#d8b4fe] hover:bg-[#faf5ff] hover:text-[#7c1ac5]'">
+
+                    <i [class]="menu.icon + ' !text-[21px]'"
+                        [class.text-white]="activeTab() === menu.id"
+                        [class.text-[#7c1ac5]]="activeTab() !== menu.id">
+                    </i>
+
+                    <span class="text-[12px] font-semibold leading-tight">
+                        {{ menu.label }}
+                    </span>
+
+                </button>
+
+                }
+
+            </div>
+        </div> -->
+<!-- Workspace Navigation Stepper -->
+<div class="border-b border-[#f0ebf7] bg-[linear-gradient(90deg,#fff,#fcf9ff)] px-3 py-4 sm:px-5">
+
+    <div class="overflow-x-auto">
+        <div class="min-w-[780px]">
+
+            <!-- Stepper Menus -->
+            <div class="grid grid-cols-8 gap-2">
+
+                @for (menu of menus; track menu.id) {
+                <button type="button"
+                    (click)="selectTab(menu.id)"
+                    [attr.aria-pressed]="activeTab() === menu.id"
+                    [title]="menu.description"
+                    class="group flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-lg border-0 bg-transparent text-center">
+
+                    <!-- Step Icon -->
+                    <span
+                        class="grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-200 sm:h-10 sm:w-10 xl:h-11 xl:w-11"
+                        [class]="activeTab() === menu.id
+                            ? 'bg-[#7c1ac5] text-white shadow-[0_3px_10px_rgba(124,26,197,0.18)]'
+                            : 'bg-[#f2f2f5] text-[#9ca3af] group-hover:bg-[#f3e8ff] group-hover:text-[#7c1ac5]'">
+
+                        <i [class]="menu.icon + ' !text-[17px]'"></i>
+
+                    </span>
+
+                    <!-- Step Label -->
+                    <span
+                        class="min-w-0 text-center text-[11px] font-semibold leading-tight transition-colors xl:text-[13px]"
+                        [class]="activeTab() === menu.id
+                            ? 'text-[#7c1ac5]'
+                            : 'text-[#8490a3] group-hover:text-[#7c1ac5]'">
+
+                        {{ menu.label }}
+
+                    </span>
+
+                </button>
+                }
+
+            </div>
+
+            <!-- Stepper Indicator -->
+            <div class="mt-4 grid grid-cols-8 gap-2">
+
+                @for (menu of menus; track menu.id) {
+                <div
+                    class="h-1 rounded-full transition-colors duration-200"
+                    [class]="activeTab() === menu.id
+                        ? 'bg-[#7c1ac5]'
+                        : 'bg-[#f0e7fa]'">
+                </div>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+        <!-- Active Module Heading -->
+        <div
+            class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ebf7] px-4 py-3">
+
+            <div class="flex items-center gap-3">
+
+                <div
+                    class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-purple-50 text-[#7c1ac5]">
+                    <i [class]="activeMenu()?.icon + ' !text-[18px]'"></i>
+                </div>
+
+                <div>
+                    <h2 class="text-[16px] font-semibold text-[#7c1ac5]">
+                        {{ activeMenu()?.label }}
+                    </h2>
+
+                    <p class="mt-0.5 text-[12px] text-[#8490a3]">
+                        {{ activeMenu()?.description }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Workspace Content -->
+        <div class="p-3 sm:p-4">
+
+            <!-- Recreate client-specific components when client changes -->
+            @for (selected of [client]; track selected.id) {
+
+            @switch (activeTab()) {
+
+            <!-- My Dashboard -->
+            @case ('dashboard') {
+
+            <div class="space-y-3">
+
+                <!-- Welcome Banner -->
+                <div
+                    class="relative overflow-hidden rounded-xl bg-gradient-to-r from-[#58128e] via-[#7c1ac5] to-[#a855f7] px-5 py-5 text-white">
+
+                    <div
+                        class="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/10">
+                    </div>
+
+                    <div class="relative">
+
+                        <div class="mb-2 text-[11px] font-medium tracking-widest text-purple-100">
+                            CLIENT WORKSPACE
+                        </div>
+
+                        <h2 class="text-xl font-semibold">
+                            Welcome to {{ clientName() }} Workspace
+                        </h2>
+
+                        <p class="mt-1 text-[13px] text-purple-100">
+                            Manage client operations, production, workforce,
+                            documents and reports from a single workspace.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- Dashboard Summary Cards -->
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+
+                    @for (card of dashboardCards; track card.label) {
+
+                    <div
+                        class="flex items-center gap-3 rounded-xl border border-[#e9e3f2] bg-white p-4">
+
+                        <div
+                            class="grid h-12 w-12 shrink-0 place-items-center rounded-xl"
+                            [class]="card.background">
+
+                            <i [class]="card.icon + ' !text-[20px] ' + card.color"></i>
+
+                        </div>
+
+                        <div>
+                            <div class="text-[22px] font-semibold text-[#344054]">
+                                {{ card.value }}
+                            </div>
+
+                            <div class="text-[12px] text-[#8490a3]">
+                                {{ card.label }}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    }
+
+                </div>
+
+                <!-- Quick Access -->
+                <div class="rounded-xl border border-[#e9e3f2] p-4">
+
+                    <h3 class="mb-3 text-[14px] font-semibold text-[#7c1ac5]">
+                        Quick Access
+                    </h3>
+
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+
+                        @for (menu of menus; track menu.id) {
+
+                        @if (menu.id !== 'dashboard') {
+
+                        <button type="button"
+                            (click)="selectTab(menu.id)"
+                            class="flex cursor-pointer items-center gap-3 rounded-lg border border-[#ede7f4] bg-white p-3 text-left transition-colors hover:border-purple-200 hover:bg-purple-50">
+
+                            <div
+                                class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-purple-50 text-[#7c1ac5]">
+                                <i [class]="menu.icon"></i>
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+
+                                <div class="text-[13px] font-semibold text-[#344054]">
+                                    {{ menu.label }}
+                                </div>
+
+                                <div class="mt-1 text-[11px] text-[#8490a3]">
+                                    {{ menu.description }}
+                                </div>
+
+                            </div>
+
+                            <i class="pi pi-chevron-right !text-[11px] text-[#7c1ac5]"></i>
+
+                        </button>
+
+                        }
+
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+
+            }
+
+            <!-- Client Demographics -->
+            @case ('demographics') {
+
+            @if (canAccessClientManagement()) {
+
+            <app-client-demographics
+                [clientId]="editingId()"
+                [readOnly]="true" />
+
+            } @else {
+
+            <ng-container>
+                <div class="rounded-xl border border-[#e9e3f2] p-6 text-center text-sm text-[#596475]">
+                    Client demographics access requires permission.
+                </div>
+            </ng-container>
+
+            }
+
+            }
+
+            <!-- Production -->
+            @case ('production') {
+
+            <div class="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-dashed border-[#e9e3f2] p-6">
+
+                <div class="grid h-16 w-16 place-items-center rounded-2xl bg-purple-50 text-[#7c1ac5]">
+                    <i class="pi pi-chart-bar !text-[28px]"></i>
+                </div>
+
+                <h3 class="mt-4 text-[17px] font-semibold text-[#344054]">
+                    Production Management
+                </h3>
+
+                <p class="mt-2 text-center text-[13px] text-[#8490a3]">
+                    Manage production activities for {{ clientName() }}.
+                </p>
+
+                <span class="mt-3 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-700">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            }
+
+            <!-- Documents -->
+            @case ('documents') {
+
+            @if (canAccessClientManagement()) {
+
+            <app-client-documents
+                [clientId]="editingId()"
+                [clientName]="clientName()"
+                [(documents)]="documents" />
+
+            } @else {
+
+            <div class="rounded-xl border border-[#e9e3f2] p-6 text-center text-sm text-[#596475]">
+                Client documents access requires permission.
+            </div>
+
+            }
+
+            }
+
+            <!-- Work Force -->
+            @case ('workforce') {
+
+            @if (canAccessClientManagement()) {
+
+            <app-client-assign
+                flow="client"
+                [clientId]="editingId()"
+                [clientName]="clientName()"
+                [readOnly]="true" />
+
+            } @else {
+
+            <div class="rounded-xl border border-[#e9e3f2] p-6 text-center text-sm text-[#596475]">
+                Work Force access requires permission.
+            </div>
+
+            }
+
+            }
+
+            <!-- Issue Reporting -->
+            @case ('issue-reporting') {
+
+            <div class="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-dashed border-[#e9e3f2] p-6">
+
+                <div class="grid h-16 w-16 place-items-center rounded-2xl bg-purple-50 text-[#7c1ac5]">
+                    <i class="pi pi-flag !text-[28px]"></i>
+                </div>
+
+                <h3 class="mt-4 text-[17px] font-semibold text-[#344054]">
+                    CAPA Tracker
+                </h3>
+
+                <p class="mt-2 text-center text-[13px] text-[#8490a3]">
+                    Report, monitor and resolve issues for {{ clientName() }}.
+                </p>
+
+                <span class="mt-3 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-700">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            }
+
+            <!-- Billing -->
+            @case ('billing') {
+
+            <div class="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-dashed border-[#e9e3f2] p-6">
+
+                <div class="grid h-16 w-16 place-items-center rounded-2xl bg-purple-50 text-[#7c1ac5]">
+                    <i class="pi pi-wallet !text-[28px]"></i>
+                </div>
+
+                <h3 class="mt-4 text-[17px] font-semibold text-[#344054]">
+                    Billing Management
+                </h3>
+
+                <p class="mt-2 text-center text-[13px] text-[#8490a3]">
+                    Manage invoices and billing information for {{ clientName() }}.
+                </p>
+
+                <span class="mt-3 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-700">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            }
+
+            <!-- Reports -->
+            @case ('reports') {
+
+            <div class="flex min-h-[250px] flex-col items-center justify-center rounded-xl border border-dashed border-[#e9e3f2] p-6">
+
+                <div class="grid h-16 w-16 place-items-center rounded-2xl bg-purple-50 text-[#7c1ac5]">
+                    <i class="pi pi-chart-line !text-[28px]"></i>
+                </div>
+
+                <h3 class="mt-4 text-[17px] font-semibold text-[#344054]">
+                    Reports & Analytics
+                </h3>
+
+                <p class="mt-2 text-center text-[13px] text-[#8490a3]">
+                    Access client-specific operational and performance reports.
+                </p>
+
+                <span class="mt-3 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-medium text-amber-700">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            }
+
+            }
+
+            }
+
+        </div>
 
     </div>
+
     } @else {
-    <div class="rounded-xl border border-surface-200 bg-surface-0 p-8 text-center">
 
-        <i class="pi pi-building !text-4xl text-[#7c1ac5]"></i>
+    <!-- No Client Selected -->
+    <div
+        class="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-[#e9e3f2] bg-white p-8 text-center">
 
-        <h2 class="mt-3 text-lg font-semibold">
+        <div
+            class="grid h-20 w-20 place-items-center rounded-2xl bg-purple-50 text-[#7c1ac5]">
+            <i class="pi pi-building !text-[36px]"></i>
+        </div>
+
+        <h2 class="mt-4 text-lg font-semibold text-[#344054]">
             No Client Selected
         </h2>
 
-        <p class="mt-2 text-sm text-surface-500">
+        <p class="mt-2 text-[13px] text-[#8490a3]">
             Please select a client from the header to continue.
         </p>
 
     </div>
+
     }
 
 </div>

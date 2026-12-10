@@ -83,27 +83,27 @@ const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       page('Workspace', 'pi pi-th-large', undefined, '/app/connect/workspace')
     ]
   },
-  {
-    id: 'connect-portal',
-    label: 'Connect Portal',
-    icon: 'pi pi-sitemap',
-    items: [
-      page('Dashboard', 'pi pi-home'),
-      page('Home', 'pi pi-home'),
-      group('Analytics', [
-        page('By Client'),
-        page('By Processor'),
-        page('Employee Monitor')
-      ], 'pi pi-chart-bar'),
-      page('Processes', 'pi pi-sitemap'),
-      page('Transitions', 'pi pi-arrow-right-arrow-left'),
-      page('Tickets', 'pi pi-ticket'),
-      page('File Manager', 'pi pi-folder'),
-      page('Billing', 'pi pi-wallet'),
-      page('Teams', 'pi pi-users'),
-      page('Performer Score By Practice', 'pi pi-chart-line')
-    ]
-  },
+  // {
+  //   id: 'connect-portal',
+  //   label: 'Connect Portal',
+  //   icon: 'pi pi-sitemap',
+  //   items: [
+  //     page('Dashboard', 'pi pi-home'),
+  //     page('Home', 'pi pi-home'),
+  //     group('Analytics', [
+  //       page('By Client'),
+  //       page('By Processor'),
+  //       page('Employee Monitor')
+  //     ], 'pi pi-chart-bar'),
+  //     page('Processes', 'pi pi-sitemap'),
+  //     page('Transitions', 'pi pi-arrow-right-arrow-left'),
+  //     page('Tickets', 'pi pi-ticket'),
+  //     page('File Manager', 'pi pi-folder'),
+  //     page('Billing', 'pi pi-wallet'),
+  //     page('Teams', 'pi pi-users'),
+  //     page('Performer Score By Practice', 'pi pi-chart-line')
+  //   ]
+  // },
   {
     id: 'learn-hub',
     label: 'Learn Hub',

@@ -55,7 +55,11 @@ export class Header {
   private readonly clientSelection = inject(ClientSelectionService);
 
   // Client Selection
-  readonly clientOptions = signal<ClientOption[]>([]);
+  readonly clientOptions = signal<ClientOption[]>([
+    { id: 1, name: 'Abel HR' },
+    { id: 2, name: 'GMS' },
+    { id: 3, name: 'Connect' }
+  ]);
   readonly isLoadingClients = signal(false);
 
   readonly selectedClientId = this.clientSelection.selectedClientId;
@@ -116,6 +120,7 @@ export class Header {
   });
 
   constructor() {
+    // Load Profile Details
     effect(() => {
       const userId = Number(this.sessionState.userId());
 
@@ -127,11 +132,18 @@ export class Header {
       }
     });
 
+    // Load Client List - Static Data for Testing
     effect(() => {
       const userId = Number(this.sessionState.userId());
 
       if (Number.isSafeInteger(userId) && userId > 0 && this.canSelectClient()) {
-        this.loadClients(userId);
+        this.clientOptions.set([
+          { id: 1, name: 'Abel HR' },
+          { id: 2, name: 'GMS' },
+          { id: 3, name: 'Connect' }
+        ]);
+
+        // this.loadClients(userId);
       } else {
         this.clientOptions.set([]);
         this.clientSelection.clear();
